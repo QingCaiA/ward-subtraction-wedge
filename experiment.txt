@@ -1,0 +1,8 @@
+N=14 | maxima G O endG endO = [22, 17, 55, 50] | joint winner [(5, 11, 14)]
+N=20 | maxima G O endG endO = [59, 51, 107, 99] | joint winner [(8, 17, 20)]
+N=21 | maxima G O endG endO = [76, 51, 126, 101] | joint winner [(8, 17, 21)]
+N=22 | maxima G O endG endO = [113, 85, 166, 138] | joint winner [(9, 19, 22)]
+N=26 | maxima G O endG endO = [114, 103, 177, 166] | joint winner [(11, 23, 26)]
+N=128 | maxima G O endG endO = [3803, 3741, 4121, 4059] | joint winner [(62, 125, 128)]
+PASS c <= 128 | 1533 triples | 369 with remainder 1
+Finite regression only. No result of this script is imported into Lean.

@@ -1,0 +1,452 @@
+SHA-256 on LF-normalized source files
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+> lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+status = 0
+af4fde43d442c7b1a3520d4b45f01a042792f22e99e7c4bcd632f7c65e55309d  Data.lean
+f8b9f5d4526ea34eb20ed738cd2f3398d4e42959772b60a232d530fe35870bfd  Rows.lean
+2054c60948bf1b31ba42838adcf20c8de7c93e88a6007978201538a77d06f04c  Game.lean
+7a83bea9e8829a270c8e01d594e5044f70a210563ef447adb6eb3192e5d0b61c  Residues.lean
+1f6f25a62c06df42e94608ad9df1fa24a09db442bf22a1a473a475a3084437b3  First.lean
+52583f7b3c4f090da6c8c166cee4ba2e2326a827ac909fea5c5db6c7db7e09e2  Moving.lean
+c0d7c7e3245ae4db3d11955d98e66fb55318128ee7f3972f33f603e71b040624  Contact.lean
+9a7b986ff8a923f3823ee80ac71338b62a37ede080459baea9ba999f6f6818cb  Burst.lean
+cdcc427557c7373fc674ecb2fd557170f599f9ff4cf6a9062b4bdd78b33a6cd7  Rest.lean
+04dc91f315630c081b237bd1202c8091989d15c79add7668da380f9e013c2174  Repeat.lean
+0cde0d7c2b4572a487351f5c4e5ab725cb8a0ed183bd2c22a223e285443936c9  Transfer.lean
+f61dfea87c53d3d0f754e61486f212a2dca8e0f5f88a4227e9e6b10b4f60dfb2  Formula.lean
+6e8ef21e907eacfcc41fed50568f91608bea6dba88c4aff09015d5e3e03fd8d9  Primitive.lean
+da1c5271a4b17566267095254835a6511d0ef3a0235e76d0c114cd5841d7c50a  Onsets.lean
+8b7fad931747f6aedfdbc2d8e3c43e204d6d333cd6614a974575ac002cd1c4db  Windows.lean
+792d9661fa160d46cdc0469d60551a95a2d2589f257146aa9c28da51d9977549  Short.lean
+dc5b4b3937e5aa0a02e4eb07e50dc462c8bbf08128d7c568e253ad66ff86f601  Envelope.lean
+92a2f045d19ac636ef181d37f50c58e8d11d8ca53a034cb122f5f43d2458da83  Records.lean
+d111a888d02059f394de4446aab51d0424020f1e60c74875d0d9207e5ad173e0  Results.lean
+c1a815e9dc18cd6ef7c6254b8474b2dd075464d37c3eb7b5ab7488389df4ee58  Families.lean
+> lean -j1 -DwarningAsError=true -o Data.olean Data.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Rows.olean Rows.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Game.olean Game.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Residues.olean Residues.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o First.olean First.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Moving.olean Moving.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Contact.olean Contact.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Burst.olean Burst.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Rest.olean Rest.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Repeat.olean Repeat.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Transfer.olean Transfer.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Formula.olean Formula.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Primitive.olean Primitive.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Onsets.olean Onsets.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Windows.olean Windows.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Short.olean Short.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Envelope.olean Envelope.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Records.olean Records.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Results.olean Results.lean
+status = 0
+> lean -j1 -DwarningAsError=true -o Families.olean Families.lean
+status = 0
+Public types and transitive axiom sets in dependency order
+> lean -j1 -DwarningAsError=true Inventory.lean
+Wedge.Param : Type
+'Wedge.Param' does not depend on any axioms
+Wedge.Param.W (w : Wedge.Param) : Nat
+'Wedge.Param.W' does not depend on any axioms
+Wedge.Param.L (w : Wedge.Param) : Nat
+'Wedge.Param.L' does not depend on any axioms
+Wedge.Param.H (w : Wedge.Param) : Nat
+'Wedge.Param.H' does not depend on any axioms
+Wedge.Param.a (w : Wedge.Param) : Nat
+'Wedge.Param.a' does not depend on any axioms
+Wedge.Param.b (w : Wedge.Param) : Nat
+'Wedge.Param.b' does not depend on any axioms
+Wedge.Param.c (w : Wedge.Param) : Nat
+'Wedge.Param.c' does not depend on any axioms
+Wedge.Param.qG (w : Wedge.Param) : Nat
+'Wedge.Param.qG' does not depend on any axioms
+Wedge.Param.qO (w : Wedge.Param) : Nat
+'Wedge.Param.qO' does not depend on any axioms
+Wedge.Param.moves (w : Wedge.Param) (d : Nat) : Prop
+'Wedge.Param.moves' does not depend on any axioms
+Wedge.Param.size (w : Wedge.Param) : 2 * w.W ≤ w.L ∧ w.P = w.L + w.r ∧ w.W = w.x + w.y ∧ w.H + w.x = 3 * w.P + w.y
+'Wedge.Param.size' depends on axioms: [propext, Quot.sound]
+Wedge.Param.gap (w : Wedge.Param) : Nat
+'Wedge.Param.gap' does not depend on any axioms
+Wedge.Param.U (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.U' does not depend on any axioms
+Wedge.Param.V (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.V' does not depend on any axioms
+Wedge.Param.Z (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.Z' does not depend on any axioms
+Wedge.Param.endA (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.endA' does not depend on any axioms
+Wedge.Param.endB (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.endB' does not depend on any axioms
+Wedge.Param.endC (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.endC' does not depend on any axioms
+Wedge.Param.block (w : Wedge.Param) (A B C : Nat → Nat) (i : Nat) : Nat
+'Wedge.Param.block' does not depend on any axioms
+Wedge.Param.tail (w : Wedge.Param) (n : Nat) : Nat
+'Wedge.Param.tail' does not depend on any axioms
+Wedge.Row : Type
+'Wedge.Row' does not depend on any axioms
+Wedge.voidRow : Wedge.Row
+'Wedge.voidRow' does not depend on any axioms
+Wedge.mex3 (v u₁ u₂ u₃ : Nat) : Prop
+'Wedge.mex3' does not depend on any axioms
+Wedge.Param.growA (w : Wedge.Param) (m t : Nat) : Nat
+'Wedge.Param.growA' does not depend on any axioms
+Wedge.Param.growB (w : Wedge.Param) (m t : Nat) : Nat
+'Wedge.Param.growB' does not depend on any axioms
+Wedge.Param.growC (w : Wedge.Param) (m t : Nat) : Nat
+'Wedge.Param.growC' does not depend on any axioms
+Wedge.Param.seamC (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.seamC' does not depend on any axioms
+Wedge.Param.flashA (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.flashA' does not depend on any axioms
+Wedge.Param.flashB (w : Wedge.Param) (t : Nat) : Nat
+'Wedge.Param.flashB' does not depend on any axioms
+Wedge.Param.grow (w : Wedge.Param) (m : Nat) : Wedge.Row
+'Wedge.Param.grow' does not depend on any axioms
+Wedge.Param.seam (w : Wedge.Param) : Wedge.Row
+'Wedge.Param.seam' does not depend on any axioms
+Wedge.Param.flash (w : Wedge.Param) : Wedge.Row
+'Wedge.Param.flash' does not depend on any axioms
+Wedge.Param.fixed (w : Wedge.Param) : Wedge.Row
+'Wedge.Param.fixed' does not depend on any axioms
+Wedge.Param.row (w : Wedge.Param) (j : Nat) : Wedge.Row
+'Wedge.Param.row' does not depend on any axioms
+Wedge.Param.word (w : Wedge.Param) (n : Nat) : Nat
+'Wedge.Param.word' does not depend on any axioms
+Wedge.Param.ruleA (w : Wedge.Param) (D E : Wedge.Row) : Prop
+'Wedge.Param.ruleA' does not depend on any axioms
+Wedge.Param.ruleB (w : Wedge.Param) (D E : Wedge.Row) : Prop
+'Wedge.Param.ruleB' does not depend on any axioms
+Wedge.Param.ruleC (w : Wedge.Param) (D E : Wedge.Row) : Prop
+'Wedge.Param.ruleC' does not depend on any axioms
+Wedge.Param.valid (w : Wedge.Param) (D E : Wedge.Row) : Prop
+'Wedge.Param.valid' does not depend on any axioms
+Wedge.missing (u v z : Nat) : Nat
+'Wedge.missing' does not depend on any axioms
+Wedge.missing_spec (u v z : Nat) : Wedge.mex3 (Wedge.missing u v z) u v z ∧ Wedge.missing u v z ≤ 3
+'Wedge.missing_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.mex_unique {i j u v z : Nat} (hi : Wedge.mex3 i u v z) (hj : Wedge.mex3 j u v z) : i = j
+'Wedge.mex_unique' depends on axioms: [propext, Quot.sound]
+Wedge.nim (a b c n : Nat) : Nat
+'Wedge.nim' depends on axioms: [propext, Quot.sound]
+Wedge.reachable (a b c n z : Nat) : Prop
+'Wedge.reachable' depends on axioms: [propext, Quot.sound]
+Wedge.normalSG (a b c n : Nat) :
+  Wedge.nim a b c n ≤ 3 ∧
+    ¬Wedge.reachable a b c n (Wedge.nim a b c n) ∧ ∀ (z : Nat), z < Wedge.nim a b c n → Wedge.reachable a b c n z
+'Wedge.normalSG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.losing (a b c n : Nat) : Wedge.nim a b c n = 0 ↔ ¬Wedge.reachable a b c n 0
+'Wedge.losing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.geometry (w : Wedge.Param) :
+  0 < w.a ∧
+    2 * w.a < w.b ∧
+      w.b < w.c ∧ w.c < 3 * w.a ∧ w.b - 2 * w.a = w.x ∧ w.c - w.b = w.W ∧ w.b - w.a = w.P ∧ w.H = w.a + w.c
+'Wedge.Param.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.get (w : Wedge.Param) (n d : Nat) : Nat
+'Wedge.Param.get' does not depend on any axioms
+Wedge.Param.solve (w : Wedge.Param) (h : ∀ (n : Nat), Wedge.mex3 (w.word n) (w.get n w.a) (w.get n w.b) (w.get n w.c)) :
+  Wedge.nim w.a w.b w.c = w.word
+'Wedge.Param.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.multiple (w : Wedge.Param) : w.W ∣ w.L
+'Wedge.Param.multiple' does not depend on any axioms
+Wedge.Param.strip (w : Wedge.Param) (m t : Nat) (hd : w.W ∣ m) :
+  (m ≤ t → t < m + w.W → t % w.W = t - m) ∧ (t < m → m ≤ t + w.W → t % w.W = t + w.W - m)
+'Wedge.Param.strip' depends on axioms: [propext, Quot.sound]
+Wedge.Param.behind (w : Wedge.Param) (t : Nat) :
+  w.W ≤ t → (t - w.x - w.y) % w.W = t % w.W ∧ (t - w.y - w.x) % w.W = t % w.W
+'Wedge.Param.behind' depends on axioms: [propext, Quot.sound]
+Wedge.Param.offset (w : Wedge.Param) (t : Nat) (ht : w.x ≤ t) :
+  (w.x ≤ t % w.W → (t - w.x) % w.W = t % w.W - w.x) ∧ (t % w.W < w.x → (t - w.x) % w.W = t % w.W + w.y)
+'Wedge.Param.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.ahead (w : Wedge.Param) (t : Nat) (ht : w.y ≤ t) :
+  (t + w.x) % w.W = (t - w.y) % w.W ∧
+    (t % w.W < w.y → (t - w.y) % w.W = t % w.W + w.x) ∧ (w.y ≤ t % w.W → (t - w.y) % w.W = t % w.W - w.y)
+'Wedge.Param.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.firstA (w : Wedge.Param) : w.ruleA Wedge.voidRow (w.grow 0)
+'Wedge.Param.firstA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.firstB (w : Wedge.Param) : w.ruleB Wedge.voidRow (w.grow 0)
+'Wedge.Param.firstB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.firstC (w : Wedge.Param) : w.ruleC Wedge.voidRow (w.grow 0)
+'Wedge.Param.firstC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.movingA (w : Wedge.Param) (m : Nat) (hd : w.W ∣ m) (hb : m + 3 * w.W ≤ w.L) :
+  w.ruleA (w.grow m) (w.grow (m + w.W))
+'Wedge.Param.movingA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.movingB (w : Wedge.Param) (m : Nat) (hd : w.W ∣ m) (hb : m + 3 * w.W ≤ w.L) :
+  w.ruleB (w.grow m) (w.grow (m + w.W))
+'Wedge.Param.movingB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.movingC (w : Wedge.Param) (m : Nat) (hd : w.W ∣ m) (hb : m + 3 * w.W ≤ w.L) :
+  w.ruleC (w.grow m) (w.grow (m + w.W))
+'Wedge.Param.movingC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.contactA (w : Wedge.Param) : w.ruleA (w.grow (w.L - 2 * w.W)) w.seam
+'Wedge.Param.contactA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.contactB (w : Wedge.Param) : w.ruleB (w.grow (w.L - 2 * w.W)) w.seam
+'Wedge.Param.contactB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.contactC (w : Wedge.Param) : w.ruleC (w.grow (w.L - 2 * w.W)) w.seam
+'Wedge.Param.contactC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.burstA (w : Wedge.Param) : w.ruleA w.seam w.flash
+'Wedge.Param.burstA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.burstB (w : Wedge.Param) : w.ruleB w.seam w.flash
+'Wedge.Param.burstB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.burstC (w : Wedge.Param) : w.ruleC w.seam w.flash
+'Wedge.Param.burstC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.restA (w : Wedge.Param) : w.ruleA w.flash w.fixed
+'Wedge.Param.restA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.restB (w : Wedge.Param) : w.ruleB w.flash w.fixed
+'Wedge.Param.restB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.restC (w : Wedge.Param) : w.ruleC w.flash w.fixed
+'Wedge.Param.restC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.repeatA (w : Wedge.Param) : w.ruleA w.fixed w.fixed
+'Wedge.Param.repeatA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.repeatB (w : Wedge.Param) : w.ruleB w.fixed w.fixed
+'Wedge.Param.repeatB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.repeatC (w : Wedge.Param) : w.ruleC w.fixed w.fixed
+'Wedge.Param.repeatC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.readRow (w : Wedge.Param) (R : Wedge.Row) (i : Nat) : Nat
+'Wedge.Param.readRow' does not depend on any axioms
+Wedge.Param.fetch (w : Wedge.Param) (D E : Wedge.Row) (i d : Nat) : Nat
+'Wedge.Param.fetch' does not depend on any axioms
+Wedge.Param.local_mex (w : Wedge.Param) (D E : Wedge.Row) (h : w.valid D E) (i : Nat) (hi : i < w.H) :
+  Wedge.mex3 (w.readRow E i) (w.fetch D E i w.a) (w.fetch D E i w.b) (w.fetch D E i w.c)
+'Wedge.Param.local_mex' depends on axioms: [propext, Quot.sound]
+Wedge.Param.previous (w : Wedge.Param) : Nat → Wedge.Row
+'Wedge.Param.previous' does not depend on any axioms
+Wedge.Param.transitions (w : Wedge.Param) (j : Nat) : w.valid (w.previous j) (w.row j)
+'Wedge.Param.transitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.read_word (w : Wedge.Param) (j i : Nat) (hi : i < w.H) : w.word (j * w.H + i) = w.readRow (w.row j) i
+'Wedge.Param.read_word' depends on axioms: [propext, Quot.sound]
+Wedge.Param.fetch_word (w : Wedge.Param) (j i d : Nat) (hi : i < w.H) (hd : d ≤ w.H) :
+  w.get (j * w.H + i) d = w.fetch (w.previous j) (w.row j) i d
+'Wedge.Param.fetch_word' depends on axioms: [propext, Quot.sound]
+Wedge.Param.formula (w : Wedge.Param) : Wedge.nim w.a w.b w.c = w.word
+'Wedge.Param.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.primitive (w : Wedge.Param) (s d : Nat) (h : ∀ (n : Nat), s ≤ n → (w.tail (n + d) = 0 ↔ w.tail n = 0)) :
+  w.H ∣ d
+'Wedge.Param.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.outcome (w : Wedge.Param) (s d : Nat) (hd : 0 < d) :
+  (∀ (n : Nat), s ≤ n → (w.word (n + d) = 0 ↔ w.word n = 0)) ↔ w.H ∣ d ∧ w.qO ≤ s
+'Wedge.Param.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.grundy (w : Wedge.Param) (s d : Nat) (hd : 0 < d) :
+  (∀ (n : Nat), s ≤ n → w.word (n + d) = w.word n) ↔ w.H ∣ d ∧ w.qG ≤ s
+'Wedge.Param.grundy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.loss (a b c n : Nat) : Prop
+'Wedge.loss' depends on axioms: [propext, Quot.sound]
+Wedge.echo.{u_1} {α : Sort u_1} (f : Nat → α) (l s d : Nat) : Prop
+'Wedge.echo' does not depend on any axioms
+Wedge.seen.{u_1} {α : Sort u_1} (f : Nat → α) (l N : Nat) : Prop
+'Wedge.seen' does not depend on any axioms
+Wedge.propagate.{u_1} {α : Sort u_1} (f : Nat → α) (l s d : Nat)
+  (step : ∀ (n : Nat), l ≤ n → (∀ (i : Nat), n - l ≤ i → i < n → f (i + d) = f i) → f (n + d) = f n) :
+  Wedge.echo f l s d ↔ ∀ (n : Nat), s ≤ n → f (n + d) = f n
+'Wedge.propagate' depends on axioms: [propext, Quot.sound]
+Wedge.full_shift (a b c s d : Nat) (ha : 0 < a) (hb : a < b) (hc : b < c) :
+  Wedge.echo (Wedge.nim a b c) c s d ↔ ∀ (n : Nat), s ≤ n → Wedge.nim a b c (n + d) = Wedge.nim a b c n
+'Wedge.full_shift' depends on axioms: [propext, Quot.sound]
+Wedge.loss_shift (a b c s d : Nat) (ha : 0 < a) (hb : a < b) (hc : b < c) :
+  Wedge.echo (Wedge.loss a b c) c s d ↔ ∀ (n : Nat), s ≤ n → Wedge.loss a b c (n + d) = Wedge.loss a b c n
+'Wedge.loss_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.first_seen.{u_1} {α : Sort u_1} (f : Nat → α) (l p q N : Nat) (hp : 0 < p)
+  (crit : ∀ (s d : Nat), 0 < d → (Wedge.echo f l s d ↔ p ∣ d ∧ q ≤ s)) : Wedge.seen f l N ↔ q + p + l ≤ N
+'Wedge.first_seen' depends on axioms: [propext, Quot.sound]
+Wedge.Param.cycleG (w : Wedge.Param) (s d : Nat) (hd : 0 < d) :
+  (∀ (n : Nat), s ≤ n → Wedge.nim w.a w.b w.c (n + d) = Wedge.nim w.a w.b w.c n) ↔ w.H ∣ d ∧ w.qG ≤ s
+'Wedge.Param.cycleG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.cycleO (w : Wedge.Param) (s d : Nat) (hd : 0 < d) :
+  (∀ (n : Nat), s ≤ n → (Wedge.nim w.a w.b w.c (n + d) = 0 ↔ Wedge.nim w.a w.b w.c n = 0)) ↔ w.H ∣ d ∧ w.qO ≤ s
+'Wedge.Param.cycleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.windowG (w : Wedge.Param) (s d : Nat) (hd : 0 < d) :
+  Wedge.echo (Wedge.nim w.a w.b w.c) w.c s d ↔ w.H ∣ d ∧ w.qG ≤ s
+'Wedge.Param.windowG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.windowO (w : Wedge.Param) (s d : Nat) (hd : 0 < d) :
+  Wedge.echo (Wedge.loss w.a w.b w.c) w.c s d ↔ w.H ∣ d ∧ w.qO ≤ s
+'Wedge.Param.windowO' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.first_pair (w : Wedge.Param) (N : Nat) :
+  (Wedge.seen (Wedge.nim w.a w.b w.c) w.c N ↔ w.qG + w.H + w.c ≤ N) ∧
+    (Wedge.seen (Wedge.loss w.a w.b w.c) w.c N ↔ w.qO + w.H + w.c ≤ N)
+'Wedge.Param.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.two_strips (w : Wedge.Param) (i : Nat) (hi : i < w.H) :
+  have n := (w.k - 1) * w.H + i;
+  Wedge.loss w.a w.b w.c (n + w.H) ≠ Wedge.loss w.a w.b w.c n ↔ i < w.r ∨ w.c ≤ i ∧ i < w.c + w.r
+'Wedge.Param.two_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.false_echo (w : Wedge.Param) (hr : 0 < w.r) :
+  have s := (w.k - 1) * w.H + w.r;
+  s + w.c = w.qO ∧
+    Wedge.echo (Wedge.loss w.a w.b w.c) (w.c - w.r) s w.H ∧
+      ∀ (j : Nat),
+        j < w.r → Wedge.loss w.a w.b w.c (s + (w.c - w.r) + j + w.H) ≠ Wedge.loss w.a w.b w.c (s + (w.c - w.r) + j)
+'Wedge.Param.false_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.tight_window (w : Wedge.Param) (hr : w.r = 1) (l : Nat) :
+  (∀ (s d : Nat),
+      0 < d →
+        Wedge.echo (Wedge.loss w.a w.b w.c) l s d →
+          ∀ (n : Nat), s ≤ n → Wedge.loss w.a w.b w.c (n + d) = Wedge.loss w.a w.b w.c n) ↔
+    w.c ≤ l
+'Wedge.Param.tight_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.Sharp (lhs rhs : Nat) (condition : Prop) : Prop
+'Wedge.Param.Sharp' does not depend on any axioms
+Wedge.Param.onset_gap (w : Wedge.Param) : w.qG = w.qO + if w.r = 0 then w.a else 3 * w.a + w.x
+'Wedge.Param.onset_gap' depends on axioms: [propext, Quot.sound]
+Wedge.Param.sharp_zero (w : Wedge.Param) (hr : w.r = 0) :
+  Wedge.Param.Sharp (12 * w.qG + 28 * w.c) (3 * (w.c * w.c) + 68) (w.x = 1 ∧ w.y = 2) ∧
+    Wedge.Param.Sharp (12 * w.qO + 34 * w.c) (3 * (w.c * w.c) + 92) (w.x = 1 ∧ w.y = 2) ∧
+      Wedge.Param.Sharp (12 * (w.qG + w.H + w.c)) (3 * (w.c * w.c) + 2 * w.c + 44) (w.x = 1 ∧ w.y = 2) ∧
+        Wedge.Param.Sharp (12 * (w.qO + w.H + w.c) + 4 * w.c) (3 * (w.c * w.c) + 68) (w.x = 1 ∧ w.y = 2)
+'Wedge.Param.sharp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.sharp_envelope (w : Wedge.Param) :
+  Wedge.Param.Sharp (12 * w.qG + 4 * w.c + 8) (3 * (w.c * w.c)) (w.x = 1 ∧ w.y = 2 ∧ w.r = 1) ∧
+    Wedge.Param.Sharp (12 * w.qO + 22 * w.c) (3 * (w.c * w.c) + 52) (w.x = 1 ∧ w.y = 2 ∧ w.r = 1) ∧
+      Wedge.Param.Sharp (12 * (w.qG + w.H + w.c) + 32) (3 * (w.c * w.c) + 26 * w.c) (w.x = 1 ∧ w.y = 2 ∧ w.r = 1) ∧
+        Wedge.Param.Sharp (12 * (w.qO + w.H + w.c)) (3 * (w.c * w.c) + 8 * w.c + 28) (w.x = 1 ∧ w.y = 2 ∧ w.r = 1)
+'Wedge.Param.sharp_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.bounds (w : Wedge.Param) : 0 < w.qO ∧ w.qO < w.qG ∧ w.qG < w.b * w.c
+'Wedge.Param.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.attainment (N r : Nat) (hr : r ≤ 1) :
+  ∃ v,
+    N < v.c ∧
+      (v.a.gcd v.b).gcd v.c = 1 ∧
+        v.x = 1 ∧
+          v.y = 2 ∧
+            v.r = r ∧
+              v.k = N + 2 ∧ v.a = 3 * (N + 2) + r - 1 ∧ v.b = 6 * (N + 2) + 2 * r - 1 ∧ v.c = 6 * (N + 2) + 2 * r + 2
+'Wedge.Param.attainment' depends on axioms: [propext, Quot.sound]
+Wedge.Param.quadratic_optimal (N n d r : Nat) (h : 4 * n < d) (hr : r ≤ 1) :
+  ∃ v,
+    N < v.c ∧ (v.a.gcd v.b).gcd v.c = 1 ∧ v.x = 1 ∧ v.y = 2 ∧ v.r = r ∧ n * (v.c * v.c) < d * v.qO ∧ d * v.qO < d * v.qG
+'Wedge.Param.quadratic_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.Below (w v : Wedge.Param) : Prop
+'Wedge.Param.Below' does not depend on any axioms
+Wedge.Param.records (N : Nat) (hN : 14 ≤ N) (hne : N ≠ 21) :
+  ∃ v,
+    v.c ≤ N ∧
+      (v.a.gcd v.b).gcd v.c = 1 ∧
+        v.x = 1 ∧
+          v.y = 2 ∧
+            v.k = (N - 2) / 6 ∧
+              (v.r = if N ≤ 6 * v.k + 3 then 0 else 1) ∧ ∀ (w : Wedge.Param), w.c ≤ N → w = v ∨ w.Below v
+'Wedge.Param.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.min_cutoff (w : Wedge.Param) : 14 ≤ w.c
+'Wedge.Param.min_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.records21 :
+  ∃ v u,
+    v.a = 8 ∧
+      v.b = 17 ∧
+        v.c = 21 ∧
+          u.a = 8 ∧
+            u.b = 17 ∧
+              u.c = 20 ∧
+                v.qG = 76 ∧
+                  u.qG = 59 ∧
+                    v.qO = 51 ∧
+                      u.qO = 51 ∧
+                        v.qG + v.H + v.c = 126 ∧
+                          u.qG + u.H + u.c = 107 ∧
+                            v.qO + v.H + v.c = 101 ∧
+                              u.qO + u.H + u.c = 99 ∧
+                                ∀ (w : Wedge.Param), w.c ≤ 21 → w = v ∨ w = u ∨ w.Below u ∧ w.Below v
+'Wedge.Param.records21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.record_step (w v : Wedge.Param) (wx : w.x = 1) (wy : w.y = 2) (wr : w.r = 1) (vx : v.x = 1) (vy : v.y = 2)
+  (vr : v.r = 0) (hk : v.k = w.k + 1) :
+  v.c = w.c + 4 ∧
+    v.qG = w.qG + 1 ∧
+      v.qO = w.qO + 6 * w.k ∧
+        v.qG + v.H + v.c = w.qG + w.H + w.c + 11 ∧ v.qO + v.H + v.c = w.qO + w.H + w.c + 6 * w.k + 10
+'Wedge.Param.record_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.region (a b c : Nat) : Prop
+'Wedge.region' does not depend on any axioms
+Wedge.selected (p t : Nat) : Nat
+'Wedge.selected' depends on axioms: [propext]
+Wedge.encode (a b c : Nat) (h : Wedge.region a b c) : Wedge.Param
+'Wedge.encode' depends on axioms: [propext, Quot.sound]
+Wedge.recovered (a b c : Nat) (h : Wedge.region a b c) :
+  (Wedge.encode a b c h).a = a ∧ (Wedge.encode a b c h).b = b ∧ (Wedge.encode a b c h).c = c
+'Wedge.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.input (w : Wedge.Param) :
+  Wedge.region w.a w.b w.c ∧ (w.b - w.a) / (w.c - w.b) = w.k ∧ (w.b - w.a) % (w.c - w.b) = w.r
+'Wedge.Param.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.ward (w : Wedge.Param) :
+  w.c ≠ w.a + w.b ∧
+    ¬w.H ∣ w.a + w.b ∧
+      w.H ∣ w.a + w.c ∧
+        ¬w.H ∣ w.b + w.c ∧
+          (Wedge.selected w.H (w.a + w.b)).gcd ((Wedge.selected w.H (w.a + w.c)).gcd (Wedge.selected w.H (w.b + w.c))) =
+            w.H
+'Wedge.Param.ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.lag (w : Wedge.Param) : w.qG = w.qO + if w.r = 0 then w.a else w.a + w.b
+'Wedge.Param.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.classification (a b c : Nat) (h : Wedge.region a b c) :
+  have w := Wedge.encode a b c h;
+  0 < a ∧
+    a < b ∧
+      b < c ∧
+        c < 3 * a ∧
+          c ≠ a + b ∧
+            w.H = a + c ∧
+              Wedge.nim a b c = w.word ∧
+                0 < w.qO ∧
+                  w.qO < w.qG ∧
+                    w.qG < b * c ∧
+                      (∀ (s d : Nat),
+                          0 < d →
+                            ((∀ (n : Nat), s ≤ n → Wedge.nim a b c (n + d) = Wedge.nim a b c n) ↔
+                                a + c ∣ d ∧ w.qG ≤ s) ∧
+                              ((∀ (n : Nat), s ≤ n → (Wedge.nim a b c (n + d) = 0 ↔ Wedge.nim a b c n = 0)) ↔
+                                a + c ∣ d ∧ w.qO ≤ s)) ∧
+                        ∀ (N : Nat),
+                          (Wedge.seen (Wedge.nim a b c) c N ↔ w.qG + (a + c) + c ≤ N) ∧
+                            (Wedge.seen (Wedge.loss a b c) c N ↔ w.qO + (a + c) + c ≤ N)
+'Wedge.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.coordinates (k u v r : Nat) (hk : 2 ≤ k) (hu : 0 < u) (hx : 0 < v + r) : Wedge.Param
+'Wedge.coordinates' depends on axioms: [propext, Quot.sound]
+Wedge.cone (k u v r : Nat) (hk : 2 ≤ k) (hu : 0 < u) (hx : 0 < v + r) :
+  have w := Wedge.coordinates k u v r hk hu hx;
+  Wedge.region w.a w.b w.c ∧
+    w.x = v + r ∧
+      w.y = u + (v + r) ∧
+        w.k = k ∧
+          w.r = r ∧
+            w.a = k * u + (2 * k - 1) * v + 2 * k * r ∧
+              w.b = 2 * k * u + (4 * k - 1) * v + (4 * k + 1) * r ∧
+                w.c = (2 * k + 1) * u + (4 * k + 1) * v + (4 * k + 3) * r
+'Wedge.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Param.weights (w : Wedge.Param) : ∃ u v hu hx, w = Wedge.coordinates w.k u v w.r ⋯ hu hx
+'Wedge.Param.weights' depends on axioms: [propext, Quot.sound]
+Wedge.Param.extrema (w : Wedge.Param) (hx : w.x = 1) (hy : w.y = 2) :
+  w.r = 0 ∧
+      w.a = 3 * w.k - 1 ∧
+        w.b = 6 * w.k - 1 ∧
+          w.c = 6 * w.k + 2 ∧
+            w.H = 9 * w.k + 1 ∧ w.qG + 8 * w.k = 9 * (w.k * w.k) + 2 ∧ w.qO + 11 * w.k = 9 * (w.k * w.k) + 3 ∨
+    w.r = 1 ∧
+      w.a = 3 * w.k ∧
+        w.b = 6 * w.k + 1 ∧
+          w.c = 6 * w.k + 4 ∧
+            w.H = 9 * w.k + 4 ∧ w.qG = 9 * (w.k * w.k) + 10 * w.k + 2 ∧ w.qO = 9 * (w.k * w.k) + w.k + 1
+'Wedge.Param.extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+status = 0
+PASS 20 modules, 122 declarations, {'structure': 2, 'def': 52, 'theorem': 68}
+Allowed axioms: Classical.choice, Quot.sound, propext
+> leanchecker --fresh --verbose Families
+replaying Families with --fresh
+status = 0
+PASS fresh kernel replay including all project imports
