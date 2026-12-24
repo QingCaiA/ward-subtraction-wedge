@@ -1,5 +1,7 @@
 # Sharp preperiod records in three-move subtraction games
 
+**Literature update · 24 December 2026.** [Low, Theorem 1.1](https://arxiv.org/abs/2612.36820v1), subsequently proved eventual outcome and Grundy period equality for all ordinary three-move games. The present result gives the common value a + c on the stated region, computes both preperiods and identifies the extremizing triples. The separate family in [Jo's note](https://doi.org/10.5281/zenodo.25294953) satisfies b > 3a.
+
 [中文论文与证明](PAPER.zh.md) · [Proof index](THEOREMS.md) · [查新报告 / prior work](PRIORITY.md) · [Lean transcript](verification.txt)
 
 For a family of two-dimensional regions in the normalized move space we determine the **whole Sprague–Grundy word**, both exact preperiods, and the **maximizers at every cutoff** on the largest move. A length-$c$ window suffices to certify outcome repetition. Even at the correct period, a length-$(c-1)$ match can fail on the very next heap.
