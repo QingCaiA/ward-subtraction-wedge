@@ -1,3 +1,15 @@
+## [Pair-sum divisibility and period bounds for a family of three-move subtraction games](PairSums/README.md)
+
+一族三种步长减法博弈的两两和整除与周期界
+
+In normal play on one heap, take the three positive integer moves a < b < c. Write x = b − 2a, W = c − b and b − a = kW + r with integers k ≥ 2 and r satisfying 0 < 2x < W and x < r < W. The outcome and Sprague–Grundy sequences are known to have the same least eventual period p. If p divides at least two of a + b, a + c and b + c, it equals the greatest common divisor of those sums it divides. If it divides just one sum S, put m = S/p. We prove 2m² gcd(a, b, c) < S. Whether p always equals S in the single-sum case remains open here.
+
+This software supplement contains Lean 4.36.0 sources, Chinese mathematical notes and verification records. Formal checks cover the stated Lean declarations and use precompiled dependencies. QingCaiA directed the research. OpenAI Codex contributed proofs, software and documentation. Gemini Helium reviewed the draft release wording. This release makes no claim of priority or of independent human peer review.
+
+[数学报告](PairSums/研究结论.md) · [Verification](PairSums/复现.md) · [Previous snapshot](https://github.com/QingCaiA/ward-subtraction-wedge/tree/ddfeb2f924d2a82ee2e37508e536e0cb7c717ee0)
+
+---
+
 # Sharp preperiod records in three-move subtraction games
 
 **Literature update · 24 December 2026.** [Low, Theorem 1.1](https://arxiv.org/abs/2612.36820v1), subsequently proved eventual outcome and Grundy period equality for all ordinary three-move games. The present result gives the common value a + c on the stated region, computes both preperiods and identifies the extremizing triples. The separate family in [Jo's note](https://doi.org/10.5281/zenodo.25294953) satisfies b > 3a.

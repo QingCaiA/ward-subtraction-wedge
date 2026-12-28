@@ -1,0 +1,73 @@
+{
+  "a": 12,
+  "b": 25,
+  "c": 30,
+  "x": 1,
+  "W": 5,
+  "k": 2,
+  "r": 3,
+  "g": 1,
+  "width": 3,
+  "hypothetical_single": {
+    "A": {
+      "S": 37,
+      "remaining_proper_candidates": []
+    },
+    "H": {
+      "S": 42,
+      "remaining_proper_candidates": [
+        {
+          "m": 2,
+          "d": 21
+        }
+      ]
+    },
+    "B": {
+      "S": 55,
+      "remaining_proper_candidates": []
+    }
+  },
+  "ordinary": {
+    "p": 42,
+    "qO": 199,
+    "qG": 236,
+    "hits": {
+      "H": 42
+    },
+    "gcd": 42,
+    "O": {
+      "start": 199,
+      "first_return": 241,
+      "length": 30,
+      "previous_pair": [
+        0,
+        1
+      ],
+      "whole_state": "010010100100101101011010010010",
+      "returned_state": "010010100100101101011010010010"
+    },
+    "G": {
+      "start": 236,
+      "first_return": 278,
+      "length": 30,
+      "previous_pair": [
+        3,
+        2
+      ],
+      "whole_state": "102101021010210210100101001021",
+      "returned_state": "102101021010210210100101001021"
+    },
+    "triple": [],
+    "first_contact": {
+      "L": 3,
+      "window": [
+        202,
+        244
+      ],
+      "plus": [],
+      "minus": [
+        243
+      ]
+    }
+  }
+}

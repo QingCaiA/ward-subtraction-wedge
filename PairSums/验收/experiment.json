@@ -1,0 +1,54 @@
+{
+  "branches": {
+    "A": 2075,
+    "AB": 339,
+    "AH": 395,
+    "AHB": 682,
+    "B": 1690,
+    "H": 5624,
+    "HB": 28
+  },
+  "results": {
+    "A": {
+      "all_candidates": 1565,
+      "all_closed": 1055,
+      "base_candidates": 4866,
+      "base_closed": 616,
+      "combined": 1055,
+      "margin_candidates": 1968,
+      "margin_closed": 903,
+      "nonprimitive": 297,
+      "single": 2075,
+      "three_positions": 0,
+      "width_improves": 300
+    },
+    "B": {
+      "all_candidates": 1604,
+      "all_closed": 646,
+      "base_candidates": 4596,
+      "base_closed": 400,
+      "combined": 646,
+      "margin_candidates": 1604,
+      "margin_closed": 646,
+      "nonprimitive": 209,
+      "single": 1690,
+      "three_positions": 0,
+      "width_improves": 0
+    },
+    "H": {
+      "all_candidates": 6151,
+      "all_closed": 2088,
+      "base_candidates": 13627,
+      "base_closed": 1391,
+      "combined": 3583,
+      "margin_candidates": 6231,
+      "margin_closed": 2045,
+      "nonprimitive": 594,
+      "single": 5624,
+      "three_positions": 2262,
+      "width_improves": 80
+    }
+  },
+  "scope": "c<=220",
+  "total": 10833
+}

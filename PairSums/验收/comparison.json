@@ -1,0 +1,52 @@
+{
+  "bybranch": {
+    "A": {
+      "arith": 1055,
+      "base": 616,
+      "combined": 1055,
+      "margin": 903,
+      "single": 2075,
+      "triple": 0
+    },
+    "B": {
+      "arith": 646,
+      "base": 400,
+      "combined": 646,
+      "margin": 646,
+      "single": 1690,
+      "triple": 0
+    },
+    "H": {
+      "arith": 2088,
+      "base": 1391,
+      "combined": 3583,
+      "margin": 2045,
+      "single": 5624,
+      "triple": 2262
+    }
+  },
+  "candidates": {
+    "arith": 9320,
+    "base": 23089,
+    "margin": 9803
+  },
+  "counts": {
+    "arith": 3789,
+    "base": 2407,
+    "combined": 5284,
+    "margin": 3594,
+    "single": 9389,
+    "triple": 2262
+  },
+  "fields": {
+    "L": "L",
+    "gcd": "g",
+    "hit": "hit",
+    "minus": "minus_count",
+    "p": "S",
+    "plus": "plus_count",
+    "qG": "qG",
+    "qO": "qO"
+  },
+  "previous": true
+}

@@ -1,0 +1,68 @@
+{
+  "entry": "FiveCheck",
+  "baseline_modules": 119,
+  "baseline_named": 597,
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "UTC": [
+    "2026-12-28T07:33:57.304747+00:00",
+    "2026-12-28T07:43:39.709980+00:00"
+  ],
+  "modules": 133,
+  "new_modules": [
+    "TurnsAtSum",
+    "SoloBound",
+    "MiddlePhase",
+    "EitherTurn",
+    "EitherWindow",
+    "EitherMesh",
+    "ShiftWitness",
+    "WindowBands",
+    "FlashCut",
+    "Portals",
+    "GateBound",
+    "BranchCapacity",
+    "FiveMain",
+    "FiveCheck"
+  ],
+  "new_theorems": 70,
+  "public": 661,
+  "private": 6,
+  "physical": 4382,
+  "unique": 4356,
+  "duplicates": 26,
+  "theorems_including_generated": 3844,
+  "allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "inventory": "b6393d826fadb603cd46c4b87dcae539b860b77cccad4b8e2356f6f3946cb48a",
+  "log_lf": "a2574fd6057e611fcadeb07b513f647d337a394a13fdab7d1672c3829a3567c1",
+  "sampled_min_free_MiB": 7957,
+  "sampled_peak_private_MiB": 4223,
+  "proofs": [
+    "Wedge.Five.checked",
+    "Wedge.Five.ordinary",
+    "Wedge.Five.sizeChecked",
+    "Wedge.Five.clearWindows",
+    "Wedge.Five.byTriple",
+    "Wedge.Five.onSafe",
+    "Wedge.Five.onNarrow",
+    "Wedge.Five.scaledOne",
+    "Wedge.Single.necessary",
+    "Wedge.Single.shortWidth",
+    "Wedge.Single.turnAtSum",
+    "Wedge.Single.residualContacts",
+    "Wedge.Play.forcesH",
+    "Wedge.Param.lateCapacity",
+    "Wedge.Param.cutSource",
+    "Wedge.Param.notchLinks",
+    "Wedge.Lift.Merge.Refine.localize",
+    "Wedge.Lift.Merge.Refine.windows"
+  ],
+  "official": [
+    "FiveCheck"
+  ],
+  "lock": "47c1d391030ef8006043eb7043728c03b20cb8a8a27acd5c40b2d6535823aad3",
+  "status": "PASS"
+}

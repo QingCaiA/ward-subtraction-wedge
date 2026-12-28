@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "arithmetic": 3789,
+    "base": 2407,
+    "combined": 5284,
+    "margin": 3594,
+    "nonprimitive": 1100,
+    "single": 9389,
+    "triple": 2262
+  },
+  "example_nim_digits": 308,
+  "hits": {
+    "A": 2075,
+    "AB": 339,
+    "AH": 395,
+    "AHB": 682,
+    "B": 1690,
+    "H": 5624,
+    "HB": 28
+  },
+  "status": "PASS",
+  "total": 10833
+}
