@@ -1,0 +1,51 @@
+{
+ "modules": 213,
+ "added": [
+  "ReturnMap",
+  "IntegerMean",
+  "PrimitiveClock",
+  "Decompose",
+  "EqualCycles",
+  "CrossCopies",
+  "OriginsBound",
+  "Tally",
+  "OddMoves",
+  "AllBranches",
+  "GapPlane",
+  "EvenWidth",
+  "NarrowOdd",
+  "FullZone",
+  "BroadB",
+  "ScalingLaw",
+  "Faithful",
+  "FourTurns",
+  "CensusRule",
+  "FiniteCheck",
+  "SampleEvidence",
+  "CycleMain"
+ ],
+ "named": 94,
+ "entries": 7054,
+ "unique": 7028,
+ "copies": 26,
+ "duplicate_names": [
+  "Wedge.Param.U.eq_1",
+  "Wedge.Param.V.eq_1",
+  "Wedge.Param.Z.eq_1",
+  "Wedge.Param.gap.eq_1",
+  "Wedge.Param.grow.eq_1",
+  "Wedge.Param.growA.eq_1",
+  "Wedge.Param.growB.eq_1",
+  "Wedge.Param.growC.eq_1",
+  "Wedge.Param.seam.eq_1",
+  "Wedge.Param.seamC.eq_1",
+  "Wedge.mex3.eq_1"
+ ],
+ "source_checks": true,
+ "statement_sha256": "7e745922f0c454c65a8aa8bfa117d908cabaa93607115ba867d499b8bcb1445f",
+ "allowed": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ]
+}

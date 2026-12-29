@@ -1,0 +1,35 @@
+{
+  "root": "WardHalf",
+  "lean": "4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "UTC": [
+    "2026-12-29T03:53:33.780428+00:00",
+    "2026-12-29T04:07:22.622902+00:00"
+  ],
+  "distributionFiles": 15561,
+  "modules": 167,
+  "inherited": 146,
+  "newModules": 21,
+  "newTheorems": 148,
+  "public": 893,
+  "private": 6,
+  "commands": 172,
+  "physical": 5768,
+  "unique": 5742,
+  "separatelyReplayed": 26,
+  "theoremEntries": 5122,
+  "newPhysical": 1011,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fullProofPrints": 17,
+  "officialFresh": true,
+  "freeMinMiB": 10653,
+  "childPeakSampleMiB": 4281,
+  "formalSHA256": "c00b4c222b9bb87c6c5bdf8a7cdbd296e20a05680c526dc35481bfa2becc3b42",
+  "sourceLF": "f8971ca8bfbe64dbf910c8f65a66d6209a2e06ba0b337d0a7e6ef121525003c7",
+  "inventoryLF": "7e429d65a5d69435500468b1492d6618da9901514effba63af1bcc878841a85d",
+  "casesSHA256": "e3e6613c86b2ccf75766c31627297d5e9889445d76912507504eb450b81d7242"
+}

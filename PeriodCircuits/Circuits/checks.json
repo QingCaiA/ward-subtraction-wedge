@@ -1,0 +1,29 @@
+{
+ "build": "lean-4.36.0-windows",
+ "clean": "All sources rebuilt in an initially empty directory",
+ "official": "replaying CycleMain with --fresh",
+ "kernel_sha": "4fdb68a76b7a725400623fa1e55a8e67d5aa0de2b04257ac7342710045938491",
+ "toolchain": "e5ea5f579629cca893acc6dc4b163664182a2a70d976d041ee9e0ca8622315f4",
+ "receipt": "d538d54b53b050f2d5d4f71b3a5b668671aa3cb493b2b8f9af1c9c0801d5e634",
+ "inventory": "36f76a2469ba24318e6f224b0a8330fa794840b373ffd7f146057411b7d8b224",
+ "registration": "0ec9dfcdcd8663255126d28d51d3350e40bc3c7cfb6f90e8ddd485ac717d30f6",
+ "counterchecks": {
+  "discovery.json": "b06e84f70182e05078a60cc493d215bc51a8f4c22984215ef7c4dc8ca2958c97",
+  "benchmark.json": "13eba33f7f5c49488179beb165798a4dad57abef4b1e35923cec313f9ecdd756",
+  "mex.json": "31b2fbb36880aad5dd96fb369a3c81dd9c5923cf5791c1d6c6fe288121468d91",
+  "samples.json": "b36ef63614b1faa82f47b9a8e0e116f9defaf1d51bed8dd7681ee62242aed939"
+ },
+ "software": {
+  "audit_results.py": "a696dc8c3ac66b0a72942a81a3d3cfed0d91a235e1a72929d641593e956ada44",
+  "check_samples.py": "e54f362e3a423099fa76ae92e23dafbf9a2ca823cd29eb5fab8e56106daa24d5",
+  "circuit.py": "f343f6d57fc6c3cf6cf4714630367c86e43ea0f91730eadf9186ef3590fddca0",
+  "crosscheck.cjs": "e05241891b02394678db5f4ba54e2ee59b25063efa489df9485e62aaaa74ce7f",
+  "discover.py": "4b38076d19eb58b258d3b077284b9f4459e96d65bdf2a6c982fbb449039b327a",
+  "independent.cjs": "a6995cc5b48888637cb4b894f024857f7ce97bec7c9907b03e8a12b19c7068b6",
+  "joint.py": "c4a829834d12f3fb5e746c0aa0a417c0cfa81aff81caab154925c80d1ab4a31a",
+  "make_samples.py": "15905655b8bb1941786f45094ba55f096732b59aeb2b82dda3c28b139b46d3a8",
+  "prefix_cost.py": "76017e389aee20cde80dd08db9a84c22ef2ebfd4cf2714f253734d9211f66f42",
+  "solve.py": "e8e2f1e15afab00af7f36fcd7c78015d3dd780753de84ec5aeeac3ea771833f5",
+  "verify.py": "9efc639f55978c24efb558565e47aecba44c8ecc22cb3d22251b145919a70d52"
+ }
+}

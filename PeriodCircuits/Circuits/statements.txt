@@ -1,0 +1,500 @@
+def Wedge.region : Nat → Nat → Nat → Prop :=
+fun a b c => 2 * a < b ∧ b < c ∧ 2 * (b - 2 * a) < c - b ∧ 2 ≤ (b - a) / (c - b) ∧ b - 2 * a < (b - a) % (c - b)
+def Wedge.Exact : Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c p q Q =>
+  0 < p ∧
+    ∀ (s d : Nat),
+      0 < d →
+        (Wedge.Period (Wedge.loss a b c) s d ↔ p ∣ d ∧ q ≤ s) ∧ (Wedge.Period (Wedge.nim a b c) s d ↔ p ∣ d ∧ Q ≤ s)
+def Wedge.loss : Nat → Nat → Nat → Nat → Prop :=
+fun a b c n => Wedge.nim a b c n = 0
+def Wedge.Road.Once : Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c p S =>
+  S = a + b ∧ p ∣ a + b ∧ ¬p ∣ a + c ∧ ¬p ∣ b + c ∨
+    S = a + c ∧ p ∣ a + c ∧ ¬p ∣ a + b ∧ ¬p ∣ b + c ∨ S = b + c ∧ p ∣ b + c ∧ ¬p ∣ a + b ∧ ¬p ∣ a + c
+def Wedge.Circuit.Trail : (Nat → Prop) → Nat → Nat → Nat → Nat → (Nat → Nat) → Prop :=
+fun o q u v w f => ∀ (i : Nat), q ≤ f i ∧ Wedge.Walk.Dot o u w (f i) ∧ f (i + 1) = Wedge.Circuit.forward o u v w (f i)
+def Wedge.Circuit.Fleet : (Nat → Prop) → Nat → Nat → Nat → Nat → Nat → Nat → (Nat → Nat → Nat) → Prop :=
+fun o q u v w d h g =>
+  (∀ (i : Nat), i < h → Wedge.Circuit.Trail o q u v w (g i)) ∧
+    ∀ (i j n m : Nat), i < h → j < h → g i n % d = g j m % d → i = j
+def Wedge.Circuit.Census : (Nat → Prop) → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun o p q u v w d r t =>
+  ∃ k, 0 < k ∧ d = k * p ∧ r = k * Wedge.Ledger.M o p q (u + w) v ∧ t = k * Wedge.Ledger.M o p q (v + w) u
+def Wedge.Circuit.Turns : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun u v w d r t K => t * (u + w) + r * (v + w) = d * K
+def Wedge.Circuit.Consistent : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → optParam Prop False → Prop :=
+fun a b c u v w d j minimal =>
+  ∃ r t K z X Y Z,
+    0 < r ∧
+      0 < t ∧
+        Wedge.Circuit.Turns u v w d r t K ∧
+          2 * z + r + t = d ∧
+            ↑d * X = (↑u + ↑v) * ↑z ∧
+              ↑d * Y + ↑v * ↑r = (↑u + ↑w) * ↑z ∧
+                ↑d * Z + ↑u * ↑t = (↑v + ↑w) * ↑z ∧
+                  (∀ (n : Nat),
+                      have o := Wedge.loss a b c;
+                      Wedge.Ledger.J o u v w n ≤ X + Y - Z ∧
+                        Wedge.Ledger.J o v u w n ≤ X + Z - Y ∧ Wedge.Ledger.J o w u v n ≤ Y + Z - X) ∧
+                    2 * (Wedge.Circuit.count r t K * j) ≤ Wedge.Half.allowance a b c (u + v) ∧
+                      (Wedge.Circuit.AllOdd u v w → 2 ∣ r ∧ 2 ∣ t ∧ 2 ∣ K ∧ 2 ∣ Wedge.Circuit.count r t K) ∧
+                        (∀ (i h : Nat),
+                            i ≤ r + t →
+                              (r + t) * h < i * r →
+                                i * r < (r + t) * (h + 1) →
+                                  Wedge.Single.Margin d (Wedge.Circuit.count r t K * j)
+                                      (Wedge.Walk.span (u + w) (v + w) i h) ∧
+                                    Wedge.Single.Margin d (Wedge.Circuit.count r t K * j)
+                                      (Wedge.Walk.span (u + w) (v + w) i (h + 1))) ∧
+                          (minimal →
+                            ∀ (i h : Nat),
+                              i ≤ r + t →
+                                0 < h →
+                                  i * r = (r + t) * h →
+                                    ¬d ∣ Wedge.Walk.span (u + w) (v + w) i h →
+                                      Wedge.Single.Margin d (min a (2 * j)) (Wedge.Walk.span (u + w) (v + w) i h) ∧
+                                        Wedge.Single.Margin d (j * Wedge.scale a b c)
+                                            (Wedge.Walk.span (u + w) (v + w) i (h - 1)) ∧
+                                          Wedge.Single.Margin d (j * Wedge.scale a b c)
+                                            (Wedge.Walk.span (u + w) (v + w) i (h + 1)))
+def Wedge.Circuit.LeastOption : Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c S m d =>
+  1 < m ∧
+    0 < d ∧
+      S = m * d ∧
+        Wedge.Road.Once a b c d S ∧
+          (∀ (j : Nat), j ∣ m → Wedge.Road.PrimeIndex j → Wedge.Circuit.Retain a b c S j (S / j)) ∧
+            (S = a + b → Wedge.Circuit.Consistent a b c a b c d m True) ∧
+              (S = a + c → Wedge.Circuit.Consistent a b c a c b d m True) ∧
+                (S = b + c → Wedge.Circuit.Consistent a b c b c a d m True)
+Wedge.Circuit.forward_ok {o : Nat → Prop} {p q u v w i : Nat} (s : Wedge.Single.Only o p q u v w) (b : q ≤ i)
+  (x : Wedge.Walk.Dot o u w i) :
+  q ≤ Wedge.Circuit.forward o u v w i ∧
+    Wedge.Walk.Dot o u w (Wedge.Circuit.forward o u v w i) ∧
+      Wedge.Circuit.forward o u v w i =
+        i + if Wedge.Circuit.color o u w (Wedge.Circuit.forward o u v w i) = 0 then u + w else v + w
+'Wedge.Circuit.forward_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.sync {o : Nat → Prop} {p q u v w d i j : Nat} (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d) (l : q ≤ i)
+  (k : q ≤ j) (eq : i % d = j % d) :
+  Wedge.Circuit.color o u w i = Wedge.Circuit.color o u w j ∧
+    Wedge.Circuit.forward o u v w i % d = Wedge.Circuit.forward o u v w j % d
+'Wedge.Circuit.sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.cancelAdd {d i j x : Nat} (h : (i + x) % d = (j + x) % d) : i % d = j % d
+'Wedge.Circuit.cancelAdd' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.injective {o : Nat → Prop} {p q u v w d i j : Nat} (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d)
+  (l : q ≤ i) (k : q ≤ j) (x : Wedge.Walk.Dot o u w i) (y : Wedge.Walk.Dot o u w j)
+  (eq : Wedge.Circuit.forward o u v w i % d = Wedge.Circuit.forward o u v w j % d) : i % d = j % d
+'Wedge.Circuit.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.startTrail {o : Nat → Prop} {p q u v w i : Nat} (s : Wedge.Single.Only o p q u v w) (l : q ≤ i)
+  (x : Wedge.Walk.Dot o u w i) : ∃ f, f 0 = i ∧ Wedge.Circuit.Trail o q u v w f
+'Wedge.Circuit.startTrail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.repeatAt {o : Nat → Prop} {p q u v w d i n : Nat} {f : Nat → Nat} (s : Wedge.Single.Only o p q u v w)
+  (dv : p ∣ d) (a : Wedge.Circuit.Trail o q u v w f) (h : f (i + n) % d = f i % d) (j : Nat) : f (j + n) % d = f j % d
+'Wedge.Circuit.repeatAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.loopFrom {o : Nat → Prop} {p q u v w : Nat} {f : Nat → Nat} (s : Wedge.Single.Only o p q u v w)
+  (a : Wedge.Circuit.Trail o q u v w f) : ∃ N z, Wedge.Walk.Loop o p q u v w N f z
+'Wedge.Circuit.loopFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.Census.div {o : Nat → Prop} {p q u v w d r t : Nat} (c : Wedge.Circuit.Census o p q u v w d r t) : p ∣ d
+'Wedge.Circuit.Census.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.Census.pos {o : Nat → Prop} {p q u v w d r t : Nat} (c : Wedge.Circuit.Census o p q u v w d r t)
+  (s : Wedge.Single.Only o p q u v w) : 0 < r ∧ 0 < t ∧ 0 < d
+'Wedge.Circuit.Census.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.Census.slope {o : Nat → Prop} {p q u v w d N r t : Nat} {f z : Nat → Nat}
+  (c : Wedge.Circuit.Census o p q u v w d r t) (s : Wedge.Single.Only o p q u v w)
+  (b : Wedge.Walk.Loop o p q u v w N f z) : N * r = Wedge.total z 0 N * (r + t)
+'Wedge.Circuit.Census.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.wholeWindow {N l h : Nat} {z : Nat → Nat} (per : Wedge.Period z 0 N) (pos : 0 < N)
+  (c : ∀ (i : Nat), z i ≤ 1) (eq : l * Wedge.total z 0 N = N * h) : ∃ i, Wedge.total z (i + 1) l = h
+'Wedge.Circuit.wholeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.red_unique {o : Nat → Prop} {p q u v w N : Nat} {f z : Nat → Nat} (s : Wedge.Single.Only o p q u v w)
+  (b : Wedge.Walk.Loop o p q u v w N f z) (i j : Nat) (ph : f i % p = f j % p) : z i = z j
+'Wedge.Circuit.red_unique' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.integerReturn {o : Nat → Prop} {p q u v w d N r t l h : Nat} {f z : Nat → Nat}
+  (s : Wedge.Single.Only o p q u v w) (c : Wedge.Circuit.Census o p q u v w d r t) (a : Wedge.Circuit.Trail o q u v w f)
+  (b : Wedge.Walk.Loop o p q u v w N f z) (mean : l * r = (r + t) * h) (cl : d ∣ Wedge.Walk.span (u + w) (v + w) l h) :
+  (∀ (j : Nat), f (j + l) % d = f j % d) ∧ Wedge.Period z 0 l ∧ Wedge.total z 0 l = h
+'Wedge.Circuit.integerReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.returnMean {o : Nat → Prop} {p q u v w d i N r t l : Nat} {f z : Nat → Nat}
+  (s : Wedge.Single.Only o p q u v w) (c : Wedge.Circuit.Census o p q u v w d r t) (a : Wedge.Circuit.Trail o q u v w f)
+  (b : Wedge.Walk.Loop o p q u v w N f z) (eq : f (i + l) % d = f i % d) :
+  l * r = (r + t) * Wedge.total z 0 l ∧ d ∣ Wedge.Walk.span (u + w) (v + w) l (Wedge.total z 0 l)
+'Wedge.Circuit.returnMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.Census.turns {o : Nat → Prop} {p q u v w d r t : Nat} (c : Wedge.Circuit.Census o p q u v w d r t)
+  (s : Wedge.Single.Only o p q u v w) : ∃ K, Wedge.Circuit.Turns u v w d r t K
+'Wedge.Circuit.Census.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.splitCount {u v w d r t K : Nat} (e : Wedge.Circuit.Turns u v w d r t K) (hp : 0 < r) :
+  ∃ R T L,
+    have C := Wedge.Circuit.count r t K;
+    0 < C ∧ r = C * R ∧ t = C * T ∧ K = C * L ∧ Wedge.Circuit.Turns u v w d R T L ∧ Wedge.Circuit.count R T L = 1
+'Wedge.Circuit.splitCount' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.ratioProd {u v w d r t l h K : Nat} (e : Wedge.Circuit.Turns u v w d r t K) (pos : 0 < d)
+  (eq : l * r = (r + t) * h) (x : d ∣ Wedge.Walk.span (u + w) (v + w) l h) : r + t ∣ l * K
+'Wedge.Circuit.ratioProd' depends on axioms: [propext]
+Wedge.Circuit.primitiveLower {o : Nat → Prop} {p q u v w d N r t K : Nat} {f z : Nat → Nat}
+  (s : Wedge.Single.Only o p q u v w) (c : Wedge.Circuit.Census o p q u v w d r t) (a : Wedge.Circuit.Trail o q u v w f)
+  (b : Wedge.Walk.Loop o p q u v w N f z) (e : Wedge.Circuit.Turns u v w d r t K) (i l : Nat)
+  (eq : f (i + l) % d = f i % d) : r + t ∣ l * Wedge.Circuit.count r t K
+'Wedge.Circuit.primitiveLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.clock {o : Nat → Prop} {p q u v w d i j k N r t h K : Nat} {f z : Nat → Nat}
+  (s : Wedge.Single.Only o p q u v w) (c : Wedge.Circuit.Census o p q u v w d r t) (a : Wedge.Circuit.Trail o q u v w f)
+  (b : Wedge.Walk.Loop o p q u v w N f z) (e : Wedge.Circuit.Turns u v w d r t K) (x : r = h * i) (y : t = h * j)
+  (_z1 : K = h * k) (e1 : Wedge.Circuit.Turns u v w d i j k) (ck : h = Wedge.Circuit.count r t K) :
+  (∀ (m : Nat), f (m + (i + j)) % d = f m % d) ∧
+    Wedge.Period z 0 (i + j) ∧ Wedge.total z 0 (i + j) = i ∧ ∀ (m l : Nat), f (m + l) % d = f m % d → i + j ∣ l
+'Wedge.Circuit.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.enum (P : Nat → Prop) (q k : Nat) :
+  ∃ e,
+    (∀ (i : Nat), i < Wedge.total (Wedge.Ledger.F P) q k → q ≤ e i ∧ e i < q + k ∧ P (e i)) ∧
+      (∀ (i j : Nat),
+          i < Wedge.total (Wedge.Ledger.F P) q k → j < Wedge.total (Wedge.Ledger.F P) q k → e i = e j → i = j) ∧
+        ∀ (n : Nat), q ≤ n → n < q + k → P n → ∃ i, i < Wedge.total (Wedge.Ledger.F P) q k ∧ e i = n
+'Wedge.Circuit.enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.sumPow {p q : Nat} {f : Nat → Nat} (a : Wedge.Period f q p) (k : Nat) :
+  Wedge.total f q (k * p) = k * Wedge.total f q p
+'Wedge.Circuit.sumPow' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.number {o : Nat → Prop} {p q u v w d m r t : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (l : q ≤ m) :
+  Wedge.total (Wedge.Ledger.F (Wedge.Walk.Dot o u w)) m d = r + t
+'Wedge.Circuit.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.continueSync {o : Nat → Prop} {p q u v w d n m : Nat} {f g : Nat → Nat}
+  (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d) (a : Wedge.Circuit.Trail o q u v w f)
+  (b : Wedge.Circuit.Trail o q u v w g) (eq : f n % d = g m % d) (l : Nat) : f (n + l) % d = g (m + l) % d
+'Wedge.Circuit.continueSync' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.fleetExists {o : Nat → Prop} {p q u v w d N r t h : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (hp : 0 < N) (eq : r + t = h * N)
+  (returns : ∀ (f : Nat → Nat), Wedge.Circuit.Trail o q u v w f → ∀ (j : Nat), f (j + N) % d = f j % d) :
+  ∃ g, Wedge.Circuit.Fleet o q u v w d h g
+'Wedge.Circuit.fleetExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.fleetMax {o : Nat → Prop} {p q u v w d k N r t h : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (hp : 0 < N) (eq : r + t = h * N)
+  (least : ∀ (f : Nat → Nat), Wedge.Circuit.Trail o q u v w f → ∀ (j l : Nat), f (j + l) % d = f j % d → N ∣ l)
+  (fam : Wedge.Circuit.Size o q u v w d k) : k ≤ h
+'Wedge.Circuit.fleetMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.decomposition {o : Nat → Prop} {p q u v w d r t K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) :
+  have C := Wedge.Circuit.count r t K;
+  Wedge.Circuit.Size o q u v w d C ∧
+    (∀ (k : Nat), Wedge.Circuit.Size o q u v w d k → k ≤ C) ∧
+      ∃ R T L,
+        r = C * R ∧
+          t = C * T ∧
+            K = C * L ∧
+              Wedge.Circuit.count R T L = 1 ∧
+                ∀ (f : Nat → Nat),
+                  Wedge.Circuit.Trail o q u v w f →
+                    (∀ (n l : Nat), f (n + l) % d = f n % d ↔ R + T ∣ l) ∧
+                      Wedge.total (fun i => Wedge.Circuit.color o u w (f i)) 0 (R + T) = R
+'Wedge.Circuit.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.Many.map {d h : Nat} {P V : Nat → Prop} (a : Wedge.Circuit.Many d h P) (m : Nat)
+  (e : ∀ (i : Nat), P i → V (i + m)) : Wedge.Circuit.Many d h V
+'Wedge.Circuit.Many.map' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.Many.up {d h : Nat} {P : Nat → Prop} (a : Wedge.Circuit.Many d h P) (dp : 0 < d) (j : Nat)
+  (pres : ∀ (i l : Nat), P i → P (i + l * d)) : Wedge.Circuit.Many (j * d) (h * j) P
+'Wedge.Circuit.Many.up' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.selectEach {o : Nat → Prop} {p q u v w d r t K : Nat} {P : Nat → Prop} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K)
+  (ok : ∀ (f : Nat → Nat), Wedge.Circuit.Trail o q u v w f → ∃ i, P (f i)) :
+  Wedge.Circuit.Many d (Wedge.Circuit.count r t K) P
+'Wedge.Circuit.selectEach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.crossings {o : Nat → Prop} {p q u v w d n r t h K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (lo : (r + t) * h < n * r)
+  (hi : n * r < (r + t) * (h + 1)) :
+  Wedge.Circuit.Many d (Wedge.Circuit.count r t K) (Wedge.Circuit.RT o q u w (Wedge.Walk.span (u + w) (v + w) n h)) ∧
+    Wedge.Circuit.Many d (Wedge.Circuit.count r t K)
+      (Wedge.Circuit.TR o q u w (Wedge.Walk.span (u + w) (v + w) n (h + 1)))
+'Wedge.Circuit.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.encounter {o : Nat → Prop} {p q u v w d i l : Nat} (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d)
+  (z : Wedge.Circuit.Encounter o q u w l i) (x : Nat) : Wedge.Circuit.Encounter o q u w l (i + x * d)
+'Wedge.Circuit.encounter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.encounterBase {o : Nat → Prop} {p q u v w d i l : Nat} (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d)
+  (z : Wedge.Circuit.Encounter o q u w l i) : Wedge.Circuit.Encounter o q u w (l % d) i
+'Wedge.Circuit.encounterBase' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.encounterRev {o : Nat → Prop} {p q u v w d i l : Nat} (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d)
+  (dp : 0 < d) (z : Wedge.Circuit.Encounter o q u w l i) : Wedge.Circuit.Encounter o q u w (d - l % d) (i + l % d)
+'Wedge.Circuit.encounterRev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.Many.weaken {d h : Nat} {P V : Nat → Prop} (g : Wedge.Circuit.Many d h P) (a : ∀ (i : Nat), P i → V i) :
+  Wedge.Circuit.Many d h V
+'Wedge.Circuit.Many.weaken' does not depend on any axioms
+Wedge.Circuit.bound {p q u v w m h : Nat} {b0 : Wedge.Play} (s : Wedge.Single.SoloCase b0 p q u v w m) (L : Nat)
+  (le : L ≤ b0.a) (e : Wedge.Circuit.Many (u + v) h (Wedge.Circuit.Encounter b0.O q u w L)) : h ≤ L
+'Wedge.Circuit.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.bothWays {p q u v w d j m l h : Nat} {b0 : Wedge.Play} (s : Wedge.Single.SoloCase b0 p q u v w m)
+  (dv : p ∣ d) (dp : 0 < d) (fact : u + v = j * d) (e : Wedge.Circuit.Many d h (Wedge.Circuit.Encounter b0.O q u w l)) :
+  Wedge.Single.Margin d (min b0.a (h * j)) l
+'Wedge.Circuit.bothWays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.margins {p q u v w d j n m r t h K : Nat} {b0 : Wedge.Play} (s : Wedge.Single.SoloCase b0 p q u v w m)
+  (c : Wedge.Circuit.Census b0.O p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (fact : u + v = j * d)
+  (lo : (r + t) * h < n * r) (hi : n * r < (r + t) * (h + 1)) :
+  have C := min b0.a (Wedge.Circuit.count r t K * j);
+  Wedge.Single.Margin d C (Wedge.Walk.span (u + w) (v + w) n h) ∧
+    Wedge.Single.Margin d C (Wedge.Walk.span (u + w) (v + w) n (h + 1))
+'Wedge.Circuit.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.redEnd {o : Nat → Prop} {p q u v w i : Nat} (s : Wedge.Single.Only o p q u v w)
+  (e : Wedge.Circuit.RT o q u w (u + w) i) : Wedge.Road.Tip o v u w q i
+'Wedge.Circuit.redEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.blueEnd {o : Nat → Prop} {p q u v w i : Nat} (s : Wedge.Single.Only o p q u v w)
+  (e : Wedge.Circuit.TR o q u w (v + w) i) : Wedge.Road.Tip o u v w q (i + u)
+'Wedge.Circuit.blueEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.raiseTip {o : Nat → Prop} {p q u v w d j h : Nat} (s : Wedge.Single.Only o p q u v w) (dv : p ∣ d)
+  (dp : 0 < d) (f : u + v = j * d) (a : Wedge.Circuit.Many d h (Wedge.Road.Tip o u v w q)) (N : Nat) :
+  ∃ g, Wedge.Road.Family o u v w q N (h * j) g
+'Wedge.Circuit.raiseTip' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.tips {o : Nat → Prop} {p q u v w d j r t K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (fact : u + v = j * d)
+  (N : Nat) :
+  (∃ g, Wedge.Road.Family o u v w q N (Wedge.Circuit.count r t K * j) g) ∧
+    ∃ g, Wedge.Road.Family o v u w q N (Wedge.Circuit.count r t K * j) g
+'Wedge.Circuit.tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.balance {o : Nat → Prop} {p q u v w d j r t K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (fact : u + v = j * d) :
+  Wedge.Ledger.J o u v w q + ↑j * ↑r = ↑u ∧
+    Wedge.Ledger.J o v u w q + ↑j * ↑t = ↑v ∧ Wedge.Ledger.J o w u v q + ↑K = ↑w ∧ ∃ Z1, 2 * Z1 + r + t = d
+'Wedge.Circuit.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.parity {o : Nat → Prop} {p q u v w d j r t K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (fact : u + v = j * d) :
+  (j * r + w) % 2 = (u + K) % 2
+'Wedge.Circuit.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.upper {o : Nat → Prop} {p q u v w d j r t K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (fact : u + v = j * d)
+  (n : Nat) :
+  Wedge.Ledger.J o u v w n + ↑j * ↑r ≤ ↑u ∧ Wedge.Ledger.J o v u w n + ↑j * ↑t ≤ ↑v ∧ Wedge.Ledger.J o w u v n + ↑K ≤ ↑w
+'Wedge.Circuit.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.allEven {o : Nat → Prop} {p q u v w : Nat} (s : Wedge.Single.Only o p q u v w)
+  (odd : Wedge.Circuit.AllOdd u v w) : 2 ∣ p
+'Wedge.Circuit.allEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.evenMarks {o : Nat → Prop} {p q u v w : Nat} (s : Wedge.Single.Only o p q u v w)
+  (odd : Wedge.Circuit.AllOdd u v w) : 2 ∣ Wedge.Ledger.M o p q (u + w) v
+'Wedge.Circuit.evenMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.twoCycles {o : Nat → Prop} {p q u v w d j r t K : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (e : Wedge.Circuit.Turns u v w d r t K) (eq : u + v = j * d)
+  (odd : Wedge.Circuit.AllOdd u v w) : 2 ∣ r ∧ 2 ∣ t ∧ 2 ∣ K ∧ 2 ∣ Wedge.Circuit.count r t K
+'Wedge.Circuit.twoCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.familiesBound {p q u v w h : Nat} {f : Nat → Nat} (P : Wedge.Param)
+  (s : Wedge.Single.Only P.play.O p q u v w) (mid : u = P.b ∧ v = P.a ∧ w = P.c ∨ u = P.b ∧ v = P.c ∧ w = P.a)
+  (x : Wedge.Road.Family P.play.O u v w q P.base h f) : h ≤ P.gateSize
+'Wedge.Circuit.familiesBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.budget {p q u v w h Q : Nat} {f z : Nat → Nat} (P : Wedge.Param)
+  (s : Wedge.Single.Only P.play.O p q u v w) (ord : Wedge.Circuit.Ordered P.a P.b P.c u v w)
+  (ex : Wedge.Exact P.a P.b P.c p q Q) (ne : p ≠ u + v) (x : Wedge.Road.Family P.play.O u v w q P.base h f)
+  (y : Wedge.Road.Family P.play.O v u w q P.base h z) : 2 * h ≤ Wedge.Half.allowance P.a P.b P.c (u + v)
+'Wedge.Circuit.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.forced {p q u v w d j a b c Q : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (ord : Wedge.Circuit.Ordered a b c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w) (y : ¬p ∣ v + w) (eq : u + v = j * d)
+  (dv : p ∣ d) (jp : 1 < j) (n : Nat) : Wedge.Circuit.Test a b c u v w d j n
+'Wedge.Circuit.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.plane {k W R T L S : Int} (hs : S = (3 * k + 4) * W - 12) (bal : W * T = ((k + 1) * W - 2) * R - S * L) :
+  have B := T - (k + 1) * R + (3 * k + 4) * L;
+  W * B = 12 * L - 2 * R ∧ S * B = (6 * k + 4) * R - 12 * T
+'Wedge.Circuit.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.direction {k W R T L S : Int} (hk : 2 ≤ k) (hw : 8 ≤ W) (ew : W % 2 = 0) (hs : S = (3 * k + 4) * W - 12)
+  (hp : 0 < S) (pr : 0 < R) (pt : 0 < T) (r0 : R ≤ W + 3) (re : R % 2 = 0) (te : T % 2 = 0) (le : L % 2 = 0)
+  (bal : W * T = ((k + 1) * W - 2) * R - S * L) : k * R < 2 * T ∧ (k + 1) * R ≠ T
+'Wedge.Circuit.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.nearTwo {d x y : Nat} (dp : 0 < d) (q : d ∣ x + 2) (b : Wedge.Single.Margin d y x) : y ≤ 2
+'Wedge.Circuit.nearTwo' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.shortWindow {d j k r t K a b c W : Nat} (dp : 0 < d) (jp : 1 < j) (pr : 0 < r)
+  (even : 2 ∣ Wedge.Circuit.count r t K) (a1 : a = (k + 1) * W - 5) (size : 5 ≤ (k + 1) * W) (b1 : b = 2 * a + 3)
+  (c1 : c = b + W) (eq : a + c = j * d) (lt : k * (j * r) < 2 * (j * t)) (ne : (k + 1) * (j * r) ≠ j * t)
+  (win :
+    ∀ (i h : Nat),
+      (r + t) * h < i * r →
+        i * r < (r + t) * (h + 1) →
+          Wedge.Single.Margin d (Wedge.Circuit.count r t K * j) (Wedge.Walk.span (a + b) (c + b) i h) ∧
+            Wedge.Single.Margin d (Wedge.Circuit.count r t K * j) (Wedge.Walk.span (a + b) (c + b) i (h + 1))) :
+  False
+'Wedge.Circuit.shortWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.convert {n K a b c W R T : Nat} (hu : b = a + ((n + 1) * W - 2)) (sz : 2 ≤ (n + 1) * W) (hv : c = b + W)
+  (e : T * (a + b) + R * (c + b) = (a + c) * K) : ↑W * ↑T = ((↑n + 1) * ↑W - 2) * ↑R - (↑a + ↑c) * (↑K - ↑R - ↑T)
+'Wedge.Circuit.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.impossible {p q d j n a b c Q W : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (lw : 8 ≤ W) (ew : W % 2 = 0) (ln : 2 ≤ n) (a1 : a = (n + 1) * W - 5) (b1 : b = 2 * a + 3) (c1 : c = b + W)
+  (dp : 0 < d) (jp : 1 < j) (eq : a + c = j * d) (tt : Wedge.Circuit.Test a b c a c b d j 0) : False
+'Wedge.Circuit.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.evenWidth {p q n a b c Q W : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q) (lw : 8 ≤ W)
+  (ew : W % 2 = 0) (ln : 2 ≤ n) (a1 : a = (n + 1) * W - 5) (b1 : b = 2 * a + 3) (c1 : c = b + W) (hit : p ∣ a + c)
+  (x : ¬p ∣ a + b) (y : ¬p ∣ b + c) :
+  p = a + c ∧
+    Wedge.Exact a b c (a + c) q Q ∧
+      ∀ (d : Nat),
+        a + c = 2 * d → ∀ (i : Nat), ¬Wedge.Period (Wedge.loss a b c) i d ∧ ¬Wedge.Period (Wedge.nim a b c) i d
+'Wedge.Circuit.evenWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.oddLower {p q j a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (odd : Wedge.Circuit.AllOdd a b c) (v : Wedge.Road.Once a b c p S) (e : S = j * p) (jp : 1 < j) :
+  4 * j ≤ Wedge.Half.allowance a b c S
+'Wedge.Circuit.oddLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.oddExact {p q a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (odd : Wedge.Circuit.AllOdd a b c) (v : Wedge.Road.Once a b c p S) (slim : Wedge.Half.allowance a b c S < 8) : p = S
+'Wedge.Circuit.oddExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.oddOuter {p q a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (odd : Wedge.Circuit.AllOdd a b c) (v : Wedge.Road.Once a b c p S) (edge : S = a + b ∨ S = b + c)
+  (slim : Wedge.Road.narrowRoom a b c ≤ 3) : p = S
+'Wedge.Circuit.oddOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.zoneInput {n a b c W : Nat} (lw : 8 ≤ W) (ln : 2 ≤ n) (a1 : a = (n + 1) * W - 5) (b1 : b = 2 * a + 3)
+  (c1 : c = b + W) :
+  Wedge.region a b c ∧ (b - a) / (c - b) = n ∧ (b - a) % (c - b) = W - 2 ∧ Wedge.Road.narrowRoom a b c ≤ 2
+'Wedge.Circuit.zoneInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.formulaOf {p q a b c Q : Nat} (h : Wedge.region a b c) (e : Wedge.Exact a b c p q Q)
+  (f : ∀ (S : Nat), Wedge.Road.Once a b c p S → p = S) :
+  p = Wedge.hitGcd a b c p ∧ Wedge.Exact a b c (Wedge.hitGcd a b c p) q Q
+'Wedge.Circuit.formulaOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.zoneOnce {p q n a b c Q W : Nat} (lw : 8 ≤ W) (fw : W % 2 = 0) (ln : 2 ≤ n) (a1 : a = (n + 1) * W - 5)
+  (b1 : b = 2 * a + 3) (c1 : c = b + W) (ex : Wedge.Exact a b c p q Q) (S : Nat) : Wedge.Road.Once a b c p S → p = S
+'Wedge.Circuit.zoneOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.wholeZone {n a b c W : Nat} (lw : 8 ≤ W) (fw : W % 2 = 0) (ln : 2 ≤ n) (a1 : a = (n + 1) * W - 5)
+  (b1 : b = 2 * a + 3) (c1 : c = b + W) :
+  Wedge.region a b c ∧
+    ∃ p q Q,
+      Wedge.Exact a b c p q Q ∧
+        (∀ (S : Nat), Wedge.Road.Once a b c p S → p = S) ∧
+          p = Wedge.hitGcd a b c p ∧ Wedge.Exact a b c (Wedge.hitGcd a b c p) q Q
+'Wedge.Circuit.wholeZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.boundB {d j r t K a b c x W : Nat} (_a1 : b = 2 * a + x) (a2 : c = b + W) (hw : 2 * W < a) (dp : 0 < d)
+  (jp : 2 ≤ j) (eq : b + c = j * d) (hi : K ≤ W + x) (e : Wedge.Circuit.Turns b c a d r t K) : r + t ≤ W + x
+'Wedge.Circuit.boundB' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.oddWidth {d r t K a b c x W : Nat} (a1 : b = 2 * a + x) (a2 : c = b + W) (eq : b + c = 2 * d)
+  (m : r + t ≤ W + x) (e : Wedge.Circuit.Turns b c a d r t K) (broad : (3 * W + 2 * x) * (W + x) < b + c) :
+  (r + t) % 2 = 0
+'Wedge.Circuit.oddWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.excludeB {p q d a b c Q : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q) (hit : p ∣ b + c)
+  (x1 : ¬p ∣ a + b) (y : ¬p ∣ a + c) (eq : b + c = 2 * d) (dv : p ∣ d) (odd : d % 2 = 1)
+  (broad : (3 * (c - b) + 2 * (b - 2 * a)) * (c - b + (b - 2 * a)) < b + c) : False
+'Wedge.Circuit.excludeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.regionScale {k a b c : Nat} (h : Wedge.region a b c) (k0 : 0 < k) : Wedge.region (k * a) (k * b) (k * c)
+'Wedge.Circuit.regionScale' depends on axioms: [propext]
+Wedge.Circuit.scalePeriod.{u_1} {p k : Nat} {α : Sort u_1} {x y : Nat → α} (k0 : 0 < k)
+  (bl : Wedge.Stretch.Blocks x y fun n => k * n) (s : Nat) : Wedge.Period y s (k * p) ↔ Wedge.Period x (s / k) p
+'Wedge.Circuit.scalePeriod' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.exactScale {p q k a b c Q : Nat} (h : Wedge.region a b c) (e : Wedge.Exact a b c p q Q) (k0 : 0 < k) :
+  Wedge.Exact (k * a) (k * b) (k * c) (k * p) (k * q) (k * Q)
+'Wedge.Circuit.exactScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.scaleOnce {p k a b c : Nat} (k0 : 0 < k) (f : ∀ (S : Nat), Wedge.Road.Once a b c p S → p = S) (S : Nat) :
+  Wedge.Road.Once (k * a) (k * b) (k * c) (k * p) S → k * p = S
+'Wedge.Circuit.scaleOnce' depends on axioms: [propext]
+Wedge.Circuit.scaledZone {k n a b c W : Nat} (lw : 8 ≤ W) (fw : W % 2 = 0) (ln : 2 ≤ n) (a1 : a = (n + 1) * W - 5)
+  (b1 : b = 2 * a + 3) (c1 : c = b + W) (k0 : 0 < k) :
+  Wedge.region (k * a) (k * b) (k * c) ∧
+    ∃ p q Q,
+      Wedge.Exact a b c p q Q ∧
+        Wedge.Exact (k * a) (k * b) (k * c) (k * p) (k * q) (k * Q) ∧
+          (∀ (S : Nat), Wedge.Road.Once (k * a) (k * b) (k * c) (k * p) S → k * p = S) ∧
+            k * p = Wedge.hitGcd (k * a) (k * b) (k * c) (k * p)
+'Wedge.Circuit.scaledZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.faithful {o : Nat → Prop} {p q u v w : Nat} (s : Wedge.Single.Only o p q u v w) (d : Nat)
+  (keep : ∀ (n : Nat), q ≤ n → Wedge.Single.Red o u w n → Wedge.Single.Red o u w (n + d)) : p ∣ d
+'Wedge.Circuit.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.color_iff {o : Nat → Prop} {p q u v w : Nat} (s : Wedge.Single.Only o p q u v w) (d : Nat) :
+  Wedge.Period (Wedge.Single.Red o u w) q d ↔ p ∣ d
+'Wedge.Circuit.color_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.equalForced {n N h : Nat} {z : Nat → Nat} (per : Wedge.Period z 0 N) (pos : 0 < N)
+  (c : ∀ (i : Nat), z i ≤ 1) (mean : n * Wedge.total z 0 N = N * h)
+  (no :
+    (¬∃ i, Wedge.total z (i + 1) n = h ∧ z i = 0 ∧ z (i + n) = 1) ∨
+      (¬∃ i, Wedge.total z (i + 1) n = h - 1 ∧ z i = 1 ∧ z (i + n) = 0) ∨
+        (¬∃ i, Wedge.total z (i + 1) n = h ∧ z i = 1 ∧ z (i + n) = 0) ∨
+          ¬∃ i, Wedge.total z (i + 1) n = h + 1 ∧ z i = 0 ∧ z (i + n) = 1)
+  (ph : 0 < h) (i : Nat) : Wedge.total z i n = h
+'Wedge.Circuit.equalForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.fourTurns {o : Nat → Prop} {p q u v w d n r t h : Nat} (s : Wedge.Single.Only o p q u v w)
+  (c : Wedge.Circuit.Census o p q u v w d r t) (ph : 0 < h) (mean : n * r = (r + t) * h)
+  (miss : ¬p ∣ Wedge.Walk.span (u + w) (v + w) n h) :
+  (∃ i, Wedge.Circuit.TR o q u w (Wedge.Walk.span (u + w) (v + w) n h) i) ∧
+    (∃ i, Wedge.Circuit.RT o q u w (Wedge.Walk.span (u + w) (v + w) n (h - 1)) i) ∧
+      (∃ i, Wedge.Circuit.RT o q u w (Wedge.Walk.span (u + w) (v + w) n h) i) ∧
+        ∃ i, Wedge.Circuit.TR o q u w (Wedge.Walk.span (u + w) (v + w) n (h + 1)) i
+'Wedge.Circuit.fourTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.twoOpposite {o : Nat → Prop} {p q u v w d i j l : Nat} (s : Wedge.Single.Only o p q u v w) (dp : p ∣ d)
+  (x : Wedge.Circuit.TR o q u w l i) (y : Wedge.Circuit.RT o q u w l j) :
+  Wedge.Circuit.Many d 2 (Wedge.Circuit.Encounter o q u w l)
+'Wedge.Circuit.twoOpposite' depends on axioms: [propext, Quot.sound]
+Wedge.Circuit.integerMargins {p q u v w d n m r t h : Nat} {g : Wedge.Play} (s : Wedge.Single.SoloCase g p q u v w m)
+  (c : Wedge.Circuit.Census g.O p q u v w d r t) (ph : 0 < h) (mean : n * r = (r + t) * h)
+  (miss : ¬p ∣ Wedge.Walk.span (u + w) (v + w) n h) :
+  Wedge.Single.Margin p (min g.a (2 * m)) (Wedge.Walk.span (u + w) (v + w) n h) ∧
+    Wedge.Single.Margin p (m * Wedge.scale g.a g.b g.c) (Wedge.Walk.span (u + w) (v + w) n (h - 1)) ∧
+      Wedge.Single.Margin p (m * Wedge.scale g.a g.b g.c) (Wedge.Walk.span (u + w) (v + w) n (h + 1))
+'Wedge.Circuit.integerMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.together {p q u v w d j a b c Q : Nat} {minimal : Prop} (h : Wedge.region a b c)
+  (ex : Wedge.Exact a b c p q Q) (ord : Wedge.Circuit.Ordered a b c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w)
+  (y : ¬p ∣ v + w) (eq : u + v = j * d) (dv : p ∣ d) (jp : 1 < j) (ge : minimal → d = p) :
+  Wedge.Circuit.Consistent a b c u v w d j minimal
+'Wedge.Circuit.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.uniform {p q u v w d j a b c Q : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (ord : Wedge.Circuit.Ordered a b c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w) (y : ¬p ∣ v + w) (eq : u + v = j * d)
+  (dv : p ∣ d) (jp : 1 < j) : Wedge.Circuit.Consistent a b c u v w d j
+'Wedge.Circuit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.restrict {p q j m a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (eq : S = m * p) (part : j ∣ m) (atom : Wedge.Road.PrimeIndex j) :
+  Wedge.Circuit.Retain a b c S j (S / j)
+'Wedge.Circuit.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.single {p q a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (f : Wedge.Circuit.Done a b c S) : p = S
+'Wedge.Circuit.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.noHalf {p q d a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (eq : S = 2 * d) (t : ¬Wedge.Circuit.Retain a b c S 2 d) (i : Nat) :
+  ¬Wedge.Period (Wedge.loss a b c) i d ∧ ¬Wedge.Period (Wedge.nim a b c) i d
+'Wedge.Circuit.noHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.seedExact (s : Wedge.Stretch.Seed) (h : Wedge.region s.a s.b s.c) (e : s.valid = true)
+  (sm : Wedge.Circuit.noSmaller s (s.p - 1) = true) : Wedge.Exact s.a s.b s.c s.p s.q s.Q
+'Wedge.Circuit.seedExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.readM (s : Wedge.Stretch.Seed) (b : s.Base) (D x : Nat) (hi : D ≤ 2 * s.c) (lo : x ≤ D) :
+  Wedge.Ledger.M (Wedge.loss s.a s.b s.c) s.p s.q D x = Wedge.Circuit.readCount s D x
+'Wedge.Circuit.readM' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.checked53 :
+  Wedge.region 53 110 127 ∧
+    Wedge.Exact 53 110 127 180 2696 2749 ∧
+      Wedge.Single.Only (Wedge.loss 53 110 127) 180 2696 53 127 110 ∧
+        Wedge.Circuit.Census (Wedge.loss 53 110 127) 180 2696 53 127 110 180 9 9 ∧
+          Wedge.Circuit.Turns 53 127 110 180 9 9 20 ∧
+            Wedge.Circuit.Size (Wedge.loss 53 110 127) 2696 53 127 110 180 1 ∧
+              ∀ (k : Nat), Wedge.Circuit.Size (Wedge.loss 53 110 127) 2696 53 127 110 180 k → k ≤ 1
+'Wedge.Circuit.checked53' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.checked65 :
+  Wedge.region 65 133 143 ∧
+    Wedge.Exact 65 133 143 198 2566 2631 ∧
+      Wedge.Single.Only (Wedge.loss 65 133 143) 198 2566 65 133 143 ∧
+        Wedge.Circuit.Census (Wedge.loss 65 133 143) 198 2566 65 133 143 198 2 24 ∧
+          Wedge.Circuit.Turns 65 133 143 198 2 24 28 ∧
+            Wedge.Circuit.Size (Wedge.loss 65 133 143) 2566 65 133 143 198 2 ∧
+              ∀ (k : Nat), Wedge.Circuit.Size (Wedge.loss 65 133 143) 2566 65 133 143 198 k → k ≤ 2
+'Wedge.Circuit.checked65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.checked75 :
+  Wedge.region 75 153 169 ∧
+    Wedge.Exact 75 153 169 244 3500 3650 ∧
+      Wedge.Single.Only (Wedge.loss 75 153 169) 244 3500 75 169 153 ∧
+        Wedge.Circuit.Census (Wedge.loss 75 153 169) 244 3500 75 169 153 244 4 50 ∧
+          Wedge.Circuit.Turns 75 169 153 244 4 50 52 ∧
+            Wedge.Circuit.Size (Wedge.loss 75 153 169) 3500 75 169 153 244 2 ∧
+              ∀ (k : Nat), Wedge.Circuit.Size (Wedge.loss 75 153 169) 3500 75 169 153 244 k → k ≤ 2
+'Wedge.Circuit.checked75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.checked64 :
+  Wedge.region 64 136 163 ∧
+    Wedge.Exact 64 136 163 227 3474 3538 ∧
+      Wedge.Single.Only (Wedge.loss 64 136 163) 227 3474 64 163 136 ∧
+        Wedge.Circuit.Census (Wedge.loss 64 136 163) 227 3474 64 163 136 227 3 8 ∧
+          Wedge.Circuit.Turns 64 163 136 227 3 8 11 ∧
+            Wedge.Circuit.Size (Wedge.loss 64 136 163) 3474 64 163 136 227 1 ∧
+              ∀ (k : Nat), Wedge.Circuit.Size (Wedge.loss 64 136 163) 3474 64 163 136 227 k → k ≤ 1
+'Wedge.Circuit.checked64' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.noAnchor :
+  Wedge.Exact 64 136 163 227 3474 3538 ∧
+    ∀ (i : Nat), i < 27 → ¬Wedge.Single.Red (Wedge.loss 64 136 163) 64 136 (3632 + i)
+'Wedge.Circuit.noAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.least {p q m a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (eq : S = m * p) (l : 1 < m) : Wedge.Circuit.LeastOption a b c S m p
+'Wedge.Circuit.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.cut {p q a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) : p = S ∨ Wedge.Circuit.LeastOption a b c S (S / p) p
+'Wedge.Circuit.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.half {p q d a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (eq : S = 2 * d) (t : ∀ (k r : Nat), 2 ∣ k → ¬Wedge.Circuit.LeastOption a b c S k r)
+  (i : Nat) : ¬Wedge.Period (Wedge.loss a b c) i d ∧ ¬Wedge.Period (Wedge.nim a b c) i d
+'Wedge.Circuit.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.game (a b c : Nat) (h : Wedge.region a b c) :
+  ∃ p q Q,
+    Wedge.Exact a b c p q Q ∧
+      (p ∣ a + b ∨ p ∣ a + c ∨ p ∣ b + c) ∧
+        (∀ (S : Nat), Wedge.Road.Once a b c p S → Wedge.Circuit.Done a b c S ∨ Wedge.Circuit.Clear a b c S → p = S) ∧
+          (Wedge.Circuit.Clear a b c (a + b) ∧ Wedge.Circuit.Clear a b c (a + c) ∧ Wedge.Circuit.Clear a b c (b + c) →
+            p = Wedge.hitGcd a b c p ∧ Wedge.Exact a b c (Wedge.hitGcd a b c p) q Q)
+'Wedge.Circuit.game' depends on axioms: [propext, Classical.choice, Quot.sound]

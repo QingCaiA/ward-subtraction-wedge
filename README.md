@@ -1,3 +1,15 @@
+## [Cycle counts and two period results in a region of three-move subtraction games](PeriodCircuits/README.md)
+
+三步减法博弈一个参数区域内的闭路计数和两项周期结果
+
+In the region specified in the report, normal-play one-heap subtraction games with moves a < b < c have a common least eventual outcome and Grundy period p. We count cycles in the case where p divides exactly one of a+b, a+c and b+c. In a first subregion we give explicit periods and starting indices. A second result concerns even integers W ≥ 8 and integers k ≥ 2 with a = (k+1)W−5, b = 2a+3 and c = b+W. For this family and its positive integer dilations, p is the gcd of the pair sums divisible by p. This identity presupposes the set of divisible sums. Lean verifies both results. The single-sum case throughout the region remains open.
+
+OpenAI Codex generated mathematical arguments, Lean code and documentation. Gemini Helium assisted with literature searches and static review of drafts. This software release includes a technical report. It has not undergone human peer review and makes no claim of priority.
+
+[Report and source](PeriodCircuits/README.md) · [Previous snapshot](https://github.com/QingCaiA/ward-subtraction-wedge/tree/b44c77ec62c41b460cf0acc793a4273974885747)
+
+---
+
 ## [Pair-sum divisibility and period bounds for a family of three-move subtraction games](PairSums/README.md)
 
 一族三种步长减法博弈的两两和整除与周期界

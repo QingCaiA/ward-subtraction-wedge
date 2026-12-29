@@ -1,0 +1,428 @@
+{
+  "controls": {
+    "samples": [
+      {
+        "moves": [
+          236,
+          473,
+          486
+        ],
+        "p": 722,
+        "q": 78939,
+        "Q": 79175,
+        "inside": true,
+        "pool": 12,
+        "L": 3,
+        "plus": [
+          7
+        ],
+        "minus": [],
+        "roots": [
+          [
+            7,
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "halfMismatch": [
+          78939,
+          79300,
+          1,
+          0
+        ],
+        "onsetEdges": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "red": [
+          7,
+          10
+        ],
+        "blueCount": 92
+      },
+      {
+        "moves": [
+          18,
+          37,
+          44
+        ],
+        "p": 62,
+        "q": 479,
+        "Q": 497,
+        "inside": false,
+        "pool": 6,
+        "L": 5,
+        "plus": [],
+        "minus": [
+          49
+        ],
+        "roots": [
+          [
+            49,
+            [
+              0,
+              2,
+              4
+            ]
+          ]
+        ],
+        "halfMismatch": [
+          489,
+          520,
+          1,
+          0
+        ],
+        "onsetEdges": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "red": [
+          1,
+          6,
+          25,
+          44
+        ],
+        "blueCount": 2
+      },
+      {
+        "moves": [
+          14,
+          29,
+          35
+        ],
+        "p": 49,
+        "q": 188,
+        "Q": 202,
+        "endpoints": [
+          {
+            "start": 0,
+            "count": 21,
+            "last": 190,
+            "vertices": [
+              0,
+              14,
+              28,
+              49,
+              57,
+              63,
+              71,
+              77,
+              92,
+              98,
+              106,
+              112,
+              120,
+              126,
+              135,
+              141,
+              147,
+              155,
+              169,
+              184,
+              190
+            ]
+          },
+          {
+            "start": 2,
+            "count": 20,
+            "last": 187,
+            "vertices": [
+              2,
+              16,
+              31,
+              51,
+              60,
+              65,
+              74,
+              80,
+              95,
+              103,
+              109,
+              117,
+              123,
+              132,
+              138,
+              144,
+              152,
+              166,
+              181,
+              187
+            ]
+          }
+        ],
+        "inside": true,
+        "pool": 5,
+        "L": 3,
+        "plus": [
+          1
+        ],
+        "minus": [],
+        "roots": [
+          [
+            1,
+            [
+              1
+            ]
+          ]
+        ],
+        "halfMismatch": null,
+        "onsetEdges": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "red": [
+          1,
+          4
+        ],
+        "blueCount": 5
+      },
+      {
+        "moves": [
+          13,
+          28,
+          34
+        ],
+        "p": 47,
+        "q": 222,
+        "Q": 235,
+        "inside": false,
+        "pool": 3,
+        "L": 3,
+        "plus": [
+          35
+        ],
+        "minus": [
+          38
+        ],
+        "roots": [
+          [
+            35,
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            38,
+            [
+              1
+            ]
+          ]
+        ],
+        "halfMismatch": null,
+        "onsetEdges": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "red": [
+          3,
+          35
+        ],
+        "blueCount": 5
+      },
+      {
+        "moves": [
+          42,
+          91,
+          111
+        ],
+        "p": 153,
+        "q": 2248,
+        "Q": 2381,
+        "inside": false,
+        "pool": 11,
+        "L": 3,
+        "plus": [
+          68
+        ],
+        "minus": [
+          65
+        ],
+        "roots": [
+          [
+            68,
+            [
+              1
+            ]
+          ],
+          [
+            65,
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "halfMismatch": null,
+        "onsetEdges": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "red": [
+          7,
+          10,
+          13,
+          19,
+          56,
+          62,
+          68,
+          105,
+          111,
+          114,
+          117
+        ],
+        "blueCount": 4
+      },
+      {
+        "moves": [
+          105,
+          211,
+          220
+        ],
+        "p": 325,
+        "q": 15171,
+        "Q": 15276,
+        "inside": false,
+        "pool": 8,
+        "L": 7,
+        "plus": [],
+        "minus": [
+          227
+        ],
+        "roots": [
+          [
+            227,
+            [
+              0,
+              2,
+              4,
+              6
+            ]
+          ]
+        ],
+        "halfMismatch": null,
+        "onsetEdges": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "red": [
+          1,
+          8,
+          114,
+          220
+        ],
+        "blueCount": 11
+      }
+    ],
+    "cyclic": {
+      "word": "1010010102101010210101101010210",
+      "moves": [
+        18,
+        37,
+        44
+      ],
+      "least": 31,
+      "validStart": false,
+      "L": 7,
+      "plus": [
+        23,
+        54
+      ],
+      "minus": [],
+      "R": [
+        4,
+        23,
+        35,
+        54
+      ],
+      "T": [
+        16,
+        47
+      ]
+    }
+  },
+  "boundaryGrid": {
+    "games": 3850,
+    "heaps": 341845384,
+    "rowSites": 338864660,
+    "nonPrimitiveInputs": 575,
+    "H": 3640,
+    "AH": 85,
+    "AHB": 125,
+    "delay2a": 1850
+  },
+  "baseline": {
+    "old": {
+      "sha256": "7e9d944281688c3c8f1c4ae90f0c9b9568b312749b12e767a482b59b843f7ab8",
+      "total": 10833,
+      "area": 1036,
+      "heaps": 4248663,
+      "H": 794,
+      "AH": 66,
+      "AHB": 176,
+      "evenH": 373,
+      "only2": 87,
+      "only2AfterL": 60,
+      "with2": 125,
+      "candidates": 1946,
+      "afterSupply": 1897,
+      "afterBoth": 1699,
+      "withDistance": 1137,
+      "afterSupplyWithDistance": 1121,
+      "afterBothWithDistance": 1025
+    },
+    "new": {
+      "sha256": "9c3edcc184c6aaba84337556660fe55e20f02a3f0ecae8d6192eacfb920217a8",
+      "total": 147945,
+      "area": 8620,
+      "heaps": 146435888,
+      "H": 8295,
+      "AH": 196,
+      "AHB": 129,
+      "evenH": 3517,
+      "only2": 709,
+      "only2AfterL": 249,
+      "with2": 1448,
+      "candidates": 35663,
+      "afterSupply": 35515,
+      "afterBoth": 33020,
+      "withDistance": 13124,
+      "afterSupplyWithDistance": 13085,
+      "afterBothWithDistance": 12481
+    },
+    "stress": {
+      "sha256": "347b7e56bcc2b9ea10dd034155bde44e8c90864752a414820fe2d6bb39d98e20",
+      "total": 12000,
+      "area": 453,
+      "heaps": 61546317,
+      "H": 443,
+      "AH": 7,
+      "AHB": 3,
+      "evenH": 173,
+      "only2": 27,
+      "only2AfterL": 3,
+      "with2": 82,
+      "candidates": 3067,
+      "afterSupply": 3060,
+      "afterBoth": 2899,
+      "withDistance": 625,
+      "afterSupplyWithDistance": 624,
+      "afterBothWithDistance": 607
+    }
+  }
+}
