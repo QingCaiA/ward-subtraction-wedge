@@ -1,0 +1,265 @@
+{
+ "script": "1713cfd84e649b927f2f3e4488e2f847ee66995aa8a7f1abad5d59c5fc97970d",
+ "reader": "e0fb1e12ab37c9bb27468b24a39905cb15293830a6ded10ff7bedde2a5a1952a",
+ "returncode": 0,
+ "paths": [
+  {
+   "start": "Circuit.withPhases",
+   "end": "Residue.allocate",
+   "path": [
+    "Wedge.Circuit.withPhases",
+    "Wedge.Residue.allocate"
+   ],
+   "modules": [
+    "PhaseTogether.olean",
+    "PhaseBound.olean"
+   ]
+  },
+  {
+   "start": "Circuit.withPhases",
+   "end": "Circuit.margins",
+   "path": [
+    "Wedge.Circuit.withPhases",
+    "Wedge.Circuit.margins"
+   ],
+   "modules": [
+    "PhaseTogether.olean",
+    "OriginsBound.olean"
+   ]
+  },
+  {
+   "start": "Circuit.withPhases",
+   "end": "Strands.commonSlope",
+   "path": [
+    "Wedge.Circuit.withPhases",
+    "Wedge.Circuit.integerMargins",
+    "Wedge.Circuit.fourTurns",
+    "Wedge.Circuit.Census.slope",
+    "Wedge.Strands.commonSlope"
+   ],
+   "modules": [
+    "PhaseTogether.olean",
+    "FourTurns.olean",
+    "FourTurns.olean",
+    "IntegerMean.olean",
+    "Inclination.olean"
+   ]
+  },
+  {
+   "start": "Circuit.withPhases",
+   "end": "Circuit.decomposition",
+   "path": [
+    "Wedge.Circuit.withPhases",
+    "Wedge.Circuit.margins",
+    "Wedge.Circuit.crossings",
+    "Wedge.Circuit.selectEach",
+    "Wedge.Circuit.decomposition"
+   ],
+   "modules": [
+    "PhaseTogether.olean",
+    "OriginsBound.olean",
+    "CrossCopies.olean",
+    "CrossCopies.olean",
+    "EqualCycles.olean"
+   ]
+  },
+  {
+   "start": "Circuit.withPhases",
+   "end": "Param.twoFamilies",
+   "path": [
+    "Wedge.Circuit.withPhases",
+    "Wedge.Circuit.budget",
+    "Wedge.Param.twoFamilies"
+   ],
+   "modules": [
+    "PhaseTogether.olean",
+    "AllBranches.olean",
+    "JointCopies.olean"
+   ]
+  },
+  {
+   "start": "Circuit.withPhases",
+   "end": "Tiling.mass",
+   "path": [
+    "Wedge.Circuit.withPhases",
+    "Wedge.Tiling.mass"
+   ],
+   "modules": [
+    "PhaseTogether.olean",
+    "Tiling.olean"
+   ]
+  },
+  {
+   "start": "Residue.order",
+   "end": "Residue.follow",
+   "path": [
+    "Wedge.Residue.order",
+    "Wedge.Residue.filled",
+    "Wedge.Residue.allOrbits",
+    "Wedge.Residue.follow"
+   ],
+   "modules": [
+    "OrbitOrder.olean",
+    "OrbitOrder.olean",
+    "OrbitLoss.olean",
+    "OrbitLoss.olean"
+   ]
+  },
+  {
+   "start": "Residue.order",
+   "end": "Residue.occupations",
+   "path": [
+    "Wedge.Residue.order",
+    "Wedge.Residue.filled",
+    "Wedge.Residue.allOrbits",
+    "Wedge.Residue.occupations"
+   ],
+   "modules": [
+    "OrbitOrder.olean",
+    "OrbitOrder.olean",
+    "OrbitLoss.olean",
+    "OrbitLoss.olean"
+   ]
+  },
+  {
+   "start": "Residue.order",
+   "end": "Single.Only.noColumn",
+   "path": [
+    "Wedge.Residue.order",
+    "Wedge.Residue.someDouble",
+    "Wedge.Single.Only.noColumn"
+   ],
+   "modules": [
+    "OrbitOrder.olean",
+    "OrbitLoss.olean",
+    "TwoMarks.olean"
+   ]
+  },
+  {
+   "start": "Ripple.givenFamily",
+   "end": "Ripple.rows",
+   "path": [
+    "Wedge.Ripple.givenFamily",
+    "Wedge.Ripple.exactH",
+    "Wedge.Ripple.onset",
+    "Wedge.Ripple.sharp",
+    "Wedge.Ripple.rows"
+   ],
+   "modules": [
+    "CollisionFamily.olean",
+    "CollisionFamily.olean",
+    "RippleStable.olean",
+    "RippleStable.olean",
+    "RippleRight.olean"
+   ]
+  },
+  {
+   "start": "Ripple.givenFamily",
+   "end": "Ripple.seedRed",
+   "path": [
+    "Wedge.Ripple.givenFamily",
+    "Wedge.Ripple.exactH",
+    "Wedge.Ripple.primitive",
+    "Wedge.Ripple.seedRed"
+   ],
+   "modules": [
+    "CollisionFamily.olean",
+    "CollisionFamily.olean",
+    "RippleMark.olean",
+    "RippleMark.olean"
+   ]
+  },
+  {
+   "start": "Ripple.givenFamily",
+   "end": "Ripple.onlyRise",
+   "path": [
+    "Wedge.Ripple.givenFamily",
+    "Wedge.Ripple.exactH",
+    "Wedge.Ripple.primitive",
+    "Wedge.Ripple.onlyRise"
+   ],
+   "modules": [
+    "CollisionFamily.olean",
+    "CollisionFamily.olean",
+    "RippleMark.olean",
+    "RippleMark.olean"
+   ]
+  },
+  {
+   "start": "Ripple.givenFamily",
+   "end": "middleCopy",
+   "path": [
+    "Wedge.Ripple.givenFamily",
+    "Wedge.Ripple.exactH",
+    "Wedge.Ripple.primitive",
+    "Wedge.jointPhase",
+    "Wedge.middleCopy"
+   ],
+   "modules": [
+    "CollisionFamily.olean",
+    "CollisionFamily.olean",
+    "RippleMark.olean",
+    "RippleMark.olean",
+    "RippleMark.olean"
+   ]
+  },
+  {
+   "start": "Ripple.scaled",
+   "end": "Circuit.exactScale",
+   "path": [
+    "Wedge.Ripple.scaled",
+    "Wedge.Circuit.exactScale"
+   ],
+   "modules": [
+    "CollisionFamily.olean",
+    "ScalingLaw.olean"
+   ]
+  },
+  {
+   "start": "Residue.allInputs",
+   "end": "Circuit.withPhases",
+   "path": [
+    "Wedge.Residue.allInputs",
+    "Wedge.Residue.reduction",
+    "Wedge.Circuit.phaseCut",
+    "Wedge.Circuit.phaseLeast",
+    "Wedge.Circuit.withPhases"
+   ],
+   "modules": [
+    "OriginMain.olean",
+    "OriginMain.olean",
+    "PhaseTogether.olean",
+    "PhaseTogether.olean",
+    "PhaseTogether.olean"
+   ]
+  },
+  {
+   "start": "Residue.allInputs",
+   "end": "Residue.order",
+   "path": [
+    "Wedge.Residue.allInputs",
+    "Wedge.Residue.reduction",
+    "Wedge.Residue.exclusion",
+    "Wedge.Residue.order"
+   ],
+   "modules": [
+    "OriginMain.olean",
+    "OriginMain.olean",
+    "OriginMain.olean",
+    "OrbitOrder.olean"
+   ]
+  },
+  {
+   "start": "Residue.allInputs",
+   "end": "branchCoverage",
+   "path": [
+    "Wedge.Residue.allInputs",
+    "Wedge.branchCoverage"
+   ],
+   "modules": [
+    "OriginMain.olean",
+    "Coverage.olean"
+   ]
+  }
+ ]
+}

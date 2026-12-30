@@ -1,0 +1,32 @@
+[
+ {
+  "base": "clean",
+  "kernel": {
+   "passline": "PASS kernel replay: 227 modules, 7601 entries, 7575 unique",
+   "entries": 7601,
+   "unique": 7575,
+   "copies": 26,
+   "theorems": 6790
+  },
+  "theorems": 85,
+  "objects_different": [],
+  "same_kernel_log": true,
+  "calls": [
+   232,
+   232
+  ],
+  "verified": true
+ },
+ {
+  "base": "negative",
+  "kernel": "PASS kernel replay: 6 modules, 224 entries, 224 unique",
+  "theorems": 5,
+  "objects_different": [],
+  "same_kernel_log": true,
+  "calls": [
+   10,
+   10
+  ],
+  "verified": true
+ }
+]

@@ -1,3 +1,15 @@
+## [An exact single-hit family of three-move subtraction games](SingleHit/README.md)
+
+最小最终周期只整除一个两步和的三步减法博弈无限族及其最早胜负起点
+
+For integers h,k ≥ 2 set W = 6h + 5, a = kW + 2, b = 2a + 4 and c = b + W. In the ordinary game with moves a,b,c starting at heap zero, the common least eventual period of outcomes and Grundy values is H = a + c. Of the three pair sums only H is divisible by that period. The earliest onset for outcomes is ((h + 1)k + 6)H − (W − 13). We do not give a general formula for the Grundy onset or settle all single-hit cases. A period-90 cyclic example does not arise from heap zero.
+
+Research software and technical report. The verification notes specify the scope of formal proofs, finite checks and written arguments. AI systems assisted with research, drafting and review. This record makes no claim of priority or human peer review.
+
+[Report and source](SingleHit/README.md) · [Previous snapshot](https://github.com/QingCaiA/ward-subtraction-wedge/tree/8d279af4c7cc23f4fa1be7ca11bec5397cff8967)
+
+---
+
 ## [Cycle counts and two period results in a region of three-move subtraction games](PeriodCircuits/README.md)
 
 三步减法博弈一个参数区域内的闭路计数和两项周期结果

@@ -1,0 +1,408 @@
+def Wedge.region : Nat → Nat → Nat → Prop :=
+fun a b c => 2 * a < b ∧ b < c ∧ 2 * (b - 2 * a) < c - b ∧ 2 ≤ (b - a) / (c - b) ∧ b - 2 * a < (b - a) % (c - b)
+def Wedge.loss : Nat → Nat → Nat → Nat → Prop :=
+fun a b c n => Wedge.nim a b c n = 0
+@[irreducible] def Wedge.nim : Nat → Nat → Nat → Nat → Nat :=
+fun a b c =>
+  WellFounded.Nat.fix (fun x => x) fun n a_1 =>
+    Wedge.missing (if h : 0 < a ∧ a ≤ n then a_1 (n - a) ⋯ else 4) (if h : 0 < b ∧ b ≤ n then a_1 (n - b) ⋯ else 4)
+      (if h : 0 < c ∧ c ≤ n then a_1 (n - c) ⋯ else 4)
+def Wedge.Period.{u_1} : {α : Sort u_1} → (Nat → α) → Nat → Nat → Prop :=
+fun {α} f s d => ∀ (n : Nat), s ≤ n → f (n + d) = f n
+def Wedge.Exact : Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c p q Q =>
+  0 < p ∧
+    ∀ (s d : Nat),
+      0 < d →
+        (Wedge.Period (Wedge.loss a b c) s d ↔ p ∣ d ∧ q ≤ s) ∧ (Wedge.Period (Wedge.nim a b c) s d ↔ p ∣ d ∧ Q ≤ s)
+def Wedge.Road.Once : Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c p S =>
+  S = a + b ∧ p ∣ a + b ∧ ¬p ∣ a + c ∧ ¬p ∣ b + c ∨
+    S = a + c ∧ p ∣ a + c ∧ ¬p ∣ a + b ∧ ¬p ∣ b + c ∨ S = b + c ∧ p ∣ b + c ∧ ¬p ∣ a + b ∧ ¬p ∣ a + c
+def Wedge.Circuit.Ordered : Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c u v w => u = a ∧ v = b ∧ w = c ∨ u = a ∧ v = c ∧ w = b ∨ u = b ∧ v = c ∧ w = a
+structure Wedge.Single.Only (o : Nat → Prop) (p q u v w : Nat) : Prop
+number of parameters: 6
+fields:
+  Wedge.Single.Only.stage : Wedge.Stage o p q
+  Wedge.Single.Only.tri : Wedge.Triangle o q u v w
+  Wedge.Single.Only.pu : 0 < u
+  Wedge.Single.Only.pv : 0 < v
+  Wedge.Single.Only.pw : 0 < w
+  Wedge.Single.Only.hit : p ∣ u + v
+  Wedge.Single.Only.miss1 : ¬p ∣ u + w
+  Wedge.Single.Only.miss2 : ¬p ∣ v + w
+constructor:
+  Wedge.Single.Only.mk {o : Nat → Prop} {p q u v w : Nat} (stage : Wedge.Stage o p q) (tri : Wedge.Triangle o q u v w)
+    (pu : 0 < u) (pv : 0 < v) (pw : 0 < w) (hit : p ∣ u + v) (miss1 : ¬p ∣ u + w) (miss2 : ¬p ∣ v + w) :
+    Wedge.Single.Only o p q u v w
+def Wedge.Single.Red : (Nat → Prop) → Nat → Nat → Nat → Prop :=
+fun o u w n => o n ∧ ¬o (n + (u + w))
+structure Wedge.Ripple : Type
+number of parameters: 0
+fields:
+  Wedge.Ripple.h : Nat
+  Wedge.Ripple.k : Nat
+  Wedge.Ripple.hh : 2 ≤ self.h
+  Wedge.Ripple.kk : 2 ≤ self.k
+constructor:
+  Wedge.Ripple.mk (h k : Nat) (hh : 2 ≤ h) (kk : 2 ≤ k) : Wedge.Ripple
+def Wedge.Ripple.W : Wedge.Ripple → Nat :=
+fun f => 6 * f.h + 5
+def Wedge.Ripple.N : Wedge.Ripple → Nat :=
+fun f => f.T + f.k
+def Wedge.Ripple.last : Wedge.Ripple → Nat :=
+fun f => f.N + 6
+def Wedge.Ripple.start : Wedge.Ripple → Nat :=
+fun f => f.last * f.H - (f.W - 13)
+structure Wedge.Ripple.Correct (f : Wedge.Ripple) (j : Nat) : Prop
+number of parameters: 2
+fields:
+  Wedge.Ripple.Correct.Arow : f.AOK j
+  Wedge.Ripple.Correct.Brow : f.BOK j
+  Wedge.Ripple.Correct.Xrow : f.XOK j
+  Wedge.Ripple.Correct.Drow : f.DOK j
+  Wedge.Ripple.Correct.Crow : f.COK j
+constructor:
+  Wedge.Ripple.Correct.mk {f : Wedge.Ripple} {j : Nat} (Arow : f.AOK j) (Brow : f.BOK j) (Xrow : f.XOK j)
+    (Drow : f.DOK j) (Crow : f.COK j) : f.Correct j
+def Wedge.Residue.occupied : (Nat → Prop) → Nat → Nat → Prop :=
+fun o w n => ∃ i, o (n + i * w)
+def Wedge.Residue.lane : (Nat → Nat) → Nat → Nat → Nat → Nat :=
+fun g d k n => Wedge.total (fun i => g (n + i * d)) 0 k
+def Wedge.Residue.stock : (Nat → Prop) → Nat → Nat → Nat → Nat → Nat → Nat → Nat :=
+fun o S w d k r n => Wedge.Residue.lane (Wedge.Ledger.F o) d k n - Wedge.Residue.lane (Wedge.cross o S w) d r n
+def Wedge.Residue.Allocation : (Nat → Prop) → Nat → Nat → Nat → Int → Prop :=
+fun o S w P X =>
+  ∀ (d k r : Nat),
+    0 < d →
+      S = k * d →
+        w = r * d →
+          ∀ (n : Nat),
+            ∃ V,
+              Wedge.Period V 0 (d.gcd P) ∧
+                ↑(Wedge.total V 0 d) = X ∧
+                  (∀ (i : Nat), Wedge.Residue.stock o S w d k r (n + i) ≤ V i) ∧
+                    (P ∣ S → ∀ (i : Nat), 2 * V i ≤ k ∧ ∀ (b c : Nat), k = c * b → P ∣ b * d → c ∣ V i)
+def Wedge.Circuit.PhaseConsistent : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → optParam Prop False → Prop :=
+fun a b c u v w d j minimal =>
+  ∃ r t K z X Y Z,
+    0 < r ∧
+      0 < t ∧
+        Wedge.Circuit.Turns u v w d r t K ∧
+          2 * z + r + t = d ∧
+            ↑d * X = (↑u + ↑v) * ↑z ∧
+              ↑d * Y + ↑v * ↑r = (↑u + ↑w) * ↑z ∧
+                ↑d * Z + ↑u * ↑t = (↑v + ↑w) * ↑z ∧
+                  (Wedge.Residue.Allocation (Wedge.loss a b c) (u + v) w d X ∧
+                      Wedge.Residue.Allocation (Wedge.loss a b c) (u + w) v d Y ∧
+                        Wedge.Residue.Allocation (Wedge.loss a b c) (v + w) u d Z) ∧
+                    (∀ (n : Nat),
+                        have o := Wedge.loss a b c;
+                        Wedge.Ledger.J o u v w n ≤ X + Y - Z ∧
+                          Wedge.Ledger.J o v u w n ≤ X + Z - Y ∧ Wedge.Ledger.J o w u v n ≤ Y + Z - X) ∧
+                      2 * (Wedge.Circuit.count r t K * j) ≤ Wedge.Half.allowance a b c (u + v) ∧
+                        (Wedge.Circuit.AllOdd u v w → 2 ∣ r ∧ 2 ∣ t ∧ 2 ∣ K ∧ 2 ∣ Wedge.Circuit.count r t K) ∧
+                          (∀ (i h : Nat),
+                              i ≤ r + t →
+                                (r + t) * h < i * r →
+                                  i * r < (r + t) * (h + 1) →
+                                    Wedge.Single.Margin d (Wedge.Circuit.count r t K * j)
+                                        (Wedge.Walk.span (u + w) (v + w) i h) ∧
+                                      Wedge.Single.Margin d (Wedge.Circuit.count r t K * j)
+                                        (Wedge.Walk.span (u + w) (v + w) i (h + 1))) ∧
+                            (minimal →
+                              ∀ (i h : Nat),
+                                i ≤ r + t →
+                                  0 < h →
+                                    i * r = (r + t) * h →
+                                      ¬d ∣ Wedge.Walk.span (u + w) (v + w) i h →
+                                        Wedge.Single.Margin d (min a (2 * j)) (Wedge.Walk.span (u + w) (v + w) i h) ∧
+                                          Wedge.Single.Margin d (j * Wedge.scale a b c)
+                                              (Wedge.Walk.span (u + w) (v + w) i (h - 1)) ∧
+                                            Wedge.Single.Margin d (j * Wedge.scale a b c)
+                                              (Wedge.Walk.span (u + w) (v + w) i (h + 1)))
+def Wedge.Circuit.PhaseOption : Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c S m d =>
+  Wedge.Circuit.LeastOption a b c S m d ∧
+    (S = a + b → Wedge.Circuit.PhaseConsistent a b c a b c d m True) ∧
+      (S = a + c → Wedge.Circuit.PhaseConsistent a b c a c b d m True) ∧
+        (S = b + c → Wedge.Circuit.PhaseConsistent a b c b c a d m True)
+def Wedge.Residue.Viable : Nat → Nat → Nat → Nat → Nat → Nat → Prop :=
+fun a b c S m d => Wedge.Circuit.PhaseOption a b c S m d ∧ ¬d ∣ 2 * (a + b + c - S) ∧ ¬d ∣ 3 * (a + b + c - S)
+Wedge.Ripple.geo (f : Wedge.Ripple) :
+  2 ≤ f.h ∧
+    2 ≤ f.k ∧
+      f.W = 6 * f.h + 5 ∧
+        17 ≤ f.W ∧
+          f.a = f.k * f.W + 2 ∧
+            2 * f.W + 2 ≤ f.a ∧
+              f.b = 2 * f.a + 4 ∧
+                f.c = f.b + f.W ∧ f.H = f.a + f.c ∧ f.T = f.h * f.k ∧ 2 * f.k ≤ f.T ∧ f.N = f.T + f.k ∧ f.last = f.N + 6
+'Wedge.Ripple.geo' depends on axioms: [propext, Quot.sound]
+Wedge.Ripple.domain (f : Wedge.Ripple) : Wedge.region f.a f.b f.c ∧ (f.b - f.a) / f.W = f.k ∧ (f.b - f.a) % f.W = 6
+'Wedge.Ripple.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.moveLaw (f : Wedge.Ripple) : Wedge.MoveLaw f.O f.a f.b f.c
+'Wedge.Ripple.moveLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.extent {f : Wedge.Ripple} {l t : Nat} (h : f.cell l t) : l * f.W + t < f.a
+'Wedge.Ripple.extent' depends on axioms: [propext, Quot.sound]
+Wedge.Ripple.locate {f : Wedge.Ripple} {i : Nat} (lo : i < f.a) : ∃ l t, f.cell l t ∧ i = l * f.W + t
+'Wedge.Ripple.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.edge {f : Wedge.Ripple} {l : Nat} (h : l + 1 = f.k) : l * f.W + f.W + 2 = f.a
+'Wedge.Ripple.edge' does not depend on any axioms
+Wedge.Ripple.first {f : Wedge.Ripple} {t : Nat} (h : t < f.W) : f.cell 0 t
+'Wedge.Ripple.first' depends on axioms: [propext, Quot.sound]
+Wedge.Ripple.penult {f : Wedge.Ripple} {t : Nat} (h : t < f.W) : f.cell (f.k - 1) t
+'Wedge.Ripple.penult' depends on axioms: [propext, Quot.sound]
+Wedge.Ripple.low {f : Wedge.Ripple} {t m : Nat} (z : f.regular m t) : f.k ≤ m ∧ 5 ≤ t
+'Wedge.Ripple.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.high {f : Wedge.Ripple} {t m : Nat} (z : t < f.W) (h : f.N ≤ m) :
+  f.regular m t ↔ t = 5 ∨ 10 ≤ t ∧ 4 ≤ t % 6
+'Wedge.Ripple.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.rim {f : Wedge.Ripple} {t m : Nat} (lt : t < f.W) (e : f.W ≤ t + 5) : f.regular m t ↔ t + 1 = f.W ∧ f.N ≤ m
+'Wedge.Ripple.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.small {f : Wedge.Ripple} {t m : Nat} (h : t < 16) :
+  f.regular m t ↔ t = 5 ∧ f.k ≤ m ∨ (t = 10 ∨ t = 11) ∧ 2 * f.k ≤ m
+'Wedge.Ripple.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.zero (f : Wedge.Ripple) : f.Correct 0
+'Wedge.Ripple.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.regularShift {f : Wedge.Ripple} {j t : Nat} (a : 16 ≤ t) : f.regular j (t - 6) ↔ f.regular (j + f.k) t
+'Wedge.Ripple.regularShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.leftInner {f : Wedge.Ripple} {j l t : Nat} (a : l + 1 < f.k ∨ l + 1 = f.k ∧ t < 2) :
+  f.U (j + 1) l t ↔ f.C j l t ∨ f.B j (l + 1) t ∨ f.B j l t
+'Wedge.Ripple.leftInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.leftEnd {f : Wedge.Ripple} {j l t : Nat} (a : l + 1 = f.k) (b : 2 ≤ t) (c : t < 6) :
+  f.U (j + 1) l t ↔ f.C j l t ∨ f.X j (t - 2) ∨ f.B j l t
+'Wedge.Ripple.leftEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.leftRim {f : Wedge.Ripple} {j l t : Nat} (a : l + 1 = f.k) (b : 6 ≤ t) (c : t < f.W) :
+  f.U (j + 1) l t ↔ f.C j l t ∨ f.D j (t - 6) ∨ f.B j l t
+'Wedge.Ripple.leftRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.leftShort {f : Wedge.Ripple} {j l t : Nat} (a : l = f.k) (b : t < 2) :
+  f.U (j + 1) l t ↔ f.C j l t ∨ f.D j (f.W + t - 6) ∨ f.B j l t
+'Wedge.Ripple.leftShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.nextLeft {f : Wedge.Ripple} {j : Nat} (r : f.Correct j) : f.AOK (j + 1)
+'Wedge.Ripple.nextLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.midFar {f : Wedge.Ripple} {j l t : Nat} (h : 4 ≤ t) (v : 0 < l) (b : f.cell l t) :
+  f.B (j + 1) l t ↔ f.U (j + 1) l t ∧ ¬f.C j l (t - 4) ∧ ¬f.C j (l - 1) (t - 4)
+'Wedge.Ripple.midFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.midStart {f : Wedge.Ripple} {j t : Nat} (h : 4 ≤ t) (b : t < f.W) :
+  f.B (j + 1) 0 t ↔ f.U (j + 1) 0 t ∧ ¬f.C j 0 (t - 4) ∧ ¬f.D j (t - 4)
+'Wedge.Ripple.midStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.midHead {f : Wedge.Ripple} {j t : Nat} (h : t < 4) :
+  f.B (j + 1) 0 t ↔ f.U (j + 1) 0 t ∧ ¬f.D j (f.W + t - 4) ∧ ¬f.X j t
+'Wedge.Ripple.midHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.midSecond {f : Wedge.Ripple} {j t : Nat} (h : t < 4) :
+  f.B (j + 1) 1 t ↔ f.U (j + 1) 1 t ∧ ¬f.C j 0 (f.W + t - 4) ∧ ¬f.D j (f.W + t - 4)
+'Wedge.Ripple.midSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.midOther {f : Wedge.Ripple} {j l t : Nat} (h : t < 4) (a : 2 ≤ l) (b : f.cell l t) :
+  f.B (j + 1) l t ↔ f.U (j + 1) l t ∧ ¬f.C j (l - 1) (f.W + t - 4) ∧ ¬f.C j (l - 2) (f.W + t - 4)
+'Wedge.Ripple.midOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.prev {l : Nat} (f : Wedge.Ripple) (h : 0 < l) : (l - 1) * f.W + f.W = l * f.W
+'Wedge.Ripple.prev' depends on axioms: [propext, Quot.sound]
+Wedge.Ripple.nextMid {f : Wedge.Ripple} {j : Nat} (r : f.Correct j) (s : f.AOK (j + 1)) : f.BOK (j + 1)
+'Wedge.Ripple.nextMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.nextCap {f : Wedge.Ripple} {j : Nat} (r : f.Correct j) (s : f.BOK (j + 1)) : f.XOK (j + 1)
+'Wedge.Ripple.nextCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.insideRim {f : Wedge.Ripple} {j t : Nat} (h : t + 4 < f.W) :
+  f.D (j + 1) t ↔ ¬f.B (j + 1) 0 (t + 4) ∧ f.U (j + 1) 0 t ∧ ¬f.C j (f.k - 1) (t + 2)
+'Wedge.Ripple.insideRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.nextRim {f : Wedge.Ripple} {j : Nat} (r : f.Correct j) (s : f.AOK (j + 1)) (y : f.BOK (j + 1)) :
+  f.DOK (j + 1)
+'Wedge.Ripple.nextRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.innerRight {f : Wedge.Ripple} {j l t : Nat} (a : l + 1 < f.k) (_b : t + 4 < f.W) :
+  f.C j l t ↔ ¬f.B j (l + 1) (t + 4) ∧ f.U j (l + 1) t ∧ f.U j l t
+'Wedge.Ripple.innerRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.edgeRight {f : Wedge.Ripple} {j l t : Nat} (a : l + 1 = f.k) (b : 2 ≤ t) (c : t < f.W) :
+  f.C j l t ↔ ¬f.D j (t - 2) ∧ ¬f.B j 0 (t - 2) ∧ f.U j l t
+'Wedge.Ripple.edgeRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.finalRow {f : Wedge.Ripple} {j : Nat} (w : f.AOK j) (y : f.BOK j) (x : f.XOK j) (z : f.DOK j) : f.COK j
+'Wedge.Ripple.finalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.rows (f : Wedge.Ripple) (j : Nat) : f.Correct j
+'Wedge.Ripple.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.stableA {f : Wedge.Ripple} {j l t : Nat} (z : f.last ≤ j) (h : f.cell l t) :
+  f.O (j * f.H + (l * f.W + t)) ↔ ¬f.ua l t
+'Wedge.Ripple.stableA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.stableB {f : Wedge.Ripple} {j l t : Nat} (z : f.last ≤ j) (h : f.cell l t) :
+  f.O (j * f.H + f.a + (l * f.W + t)) ↔ Wedge.Ripple.mb l t
+'Wedge.Ripple.stableB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.stableC {f : Wedge.Ripple} {j l t : Nat} (z : f.last ≤ j + 1) (h : f.cell l t)
+  (w : f.last ≤ j ∨ f.a + 13 ≤ l * f.W + t + f.W) :
+  f.O (j * f.H + f.c + (l * f.W + t)) ↔ f.ua l t ∧ ¬(t = 10 ∧ l + 1 = f.k)
+'Wedge.Ripple.stableC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.corner (f : Wedge.Ripple) :
+  f.start = (f.last - 1) * f.H + f.c + ((f.k - 1) * f.W + 14) + 1 ∧ f.start + f.W = f.last * f.H + 13
+'Wedge.Ripple.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.steady {f : Wedge.Ripple} {j t : Nat} (ht : t < f.H) (z : f.last ≤ j + 1)
+  (w : f.last ≤ j ∨ f.H + 13 ≤ t + f.W) : f.O ((j + 1) * f.H + t) = f.O (j * f.H + t)
+'Wedge.Ripple.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.sharp (f : Wedge.Ripple) :
+  Wedge.Period f.O f.start f.H ∧ 0 < f.start ∧ f.O (f.start - 1 + f.H) ∧ ¬f.O (f.start - 1)
+'Wedge.Ripple.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.onset {f : Wedge.Ripple} {p q Q : Nat} (e : Wedge.Exact f.a f.b f.c p q Q) : p ∣ f.H ∧ q = f.start
+'Wedge.Ripple.onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.middleCopy {p S : Nat} (_pp : 0 < p) (pos : 0 < S) (hit : p ∣ S) (ne : p ≠ S) : ∃ d, p ∣ d ∧ S ≤ 3 * d ∧ 2 * d ≤ S
+'Wedge.middleCopy' depends on axioms: [propext, Quot.sound]
+Wedge.jointPhase {o : Nat → Prop} {p S q n d u w : Nat} (per : Wedge.Period o q p) (l : q ≤ n)
+  (a : Wedge.Single.Red o u w n) (b : Wedge.Single.Red o u w (n + d)) (pp : 0 < p) (pos : 0 < S) (hit : p ∣ S)
+  (ne : p ≠ S) :
+  ∃ t, p ∣ t ∧ S ≤ 3 * t ∧ 2 * t ≤ S ∧ Wedge.Single.Red o u w (n + t) ∧ Wedge.Single.Red o u w (n + d + t)
+'Wedge.jointPhase' depends on axioms: [propext, Quot.sound]
+Wedge.Ripple.seedRed {f : Wedge.Ripple} {j i : Nat} (z : f.last ≤ j) (a : i = 4 ∨ i = 7) :
+  Wedge.Single.Red f.O f.a f.b (j * f.H + i)
+'Wedge.Ripple.seedRed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.oneBlock {f : Wedge.Ripple} {j t : Nat} (z : f.last ≤ j) (a : 8 < t) (b : t < f.W)
+  (h : f.O (j * f.H + f.a + t)) : f.O (j * f.H + (f.a + t - f.W))
+'Wedge.Ripple.oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.onlyRise {f : Wedge.Ripple} {j i : Nat} (z : f.last ≤ j) (a : f.a + 8 < i) (b : i < 2 * f.a)
+  (h : Wedge.Single.Red f.O f.a f.b (j * f.H + i)) : i = f.a + f.W
+'Wedge.Ripple.onlyRise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.primitive {f : Wedge.Ripple} {p q Q : Nat} (e : Wedge.Exact f.a f.b f.c p q Q) : p = f.H
+'Wedge.Ripple.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.step (g : Nat → Nat) (d k n : Nat) :
+  Wedge.Residue.lane g d (k + 1) n = Wedge.Residue.lane g d k n + g (n + k * d)
+'Wedge.Residue.step' does not depend on any axioms
+Wedge.Residue.join (g : Nat → Nat) (n i k : Nat) : Wedge.total g n (i + k) = Wedge.total g n i + Wedge.total g (n + i) k
+'Wedge.Residue.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.splitLanes (g : Nat → Nat) (n d k : Nat) :
+  Wedge.total (Wedge.Residue.lane g d k) n d = Wedge.total g n (k * d)
+'Wedge.Residue.splitLanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.slideLane (g : Nat → Nat) (n d k : Nat) :
+  Wedge.Residue.lane g d k (n + d) + g n = Wedge.Residue.lane g d k n + g (n + k * d)
+'Wedge.Residue.slideLane' depends on axioms: [propext, Quot.sound]
+Wedge.Residue.lanePeriod {p q : Nat} {g : Nat → Nat} (h : Wedge.Period g q p) (d k : Nat) :
+  Wedge.Period (Wedge.Residue.lane g d k) q p
+'Wedge.Residue.lanePeriod' depends on axioms: [propext, Quot.sound]
+Wedge.Residue.laneCycle {q d k : Nat} {g : Nat → Nat} (h : Wedge.Period g q (k * d)) :
+  Wedge.Period (Wedge.Residue.lane g d k) q d
+'Wedge.Residue.laneCycle' depends on axioms: [propext, Quot.sound]
+Wedge.Residue.laneMultiple {q d n b : Nat} {g : Nat → Nat} (h : Wedge.Period g q (b * d)) (c : Nat) (l : q ≤ n) :
+  Wedge.Residue.lane g d (c * b) n = c * Wedge.Residue.lane g d b n
+'Wedge.Residue.laneMultiple' depends on axioms: [propext, Quot.sound]
+Wedge.Residue.laneLe {o : Nat → Prop} {q u v w d k r n : Nat} (h : Wedge.Period o q (k * d)) (a : Wedge.MoveLaw o w u v)
+  (e : w = r * d) (l : q ≤ n) : 2 * Wedge.Residue.lane (Wedge.Ledger.F o) d k n ≤ k
+'Wedge.Residue.laneLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.stockEq {o : Nat → Prop} {w d k r n S : Nat} (h : r ≤ k) :
+  Wedge.Residue.stock o S w d k r n + Wedge.Residue.lane (Wedge.cross o S w) d r n =
+    Wedge.Residue.lane (Wedge.Ledger.F o) d k n
+'Wedge.Residue.stockEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.partition {o : Nat → Prop} {w d k r S : Nat} (h : r ≤ k) (e : S = k * d) (b : w = r * d) (n : Nat) :
+  ↑(Wedge.total (Wedge.Residue.stock o S w d k r) n d) = Wedge.Ledger.I o S w n
+'Wedge.Residue.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.flow {o : Nat → Prop} {u v w d k r : Nat} (a : Wedge.MoveLaw o u v w) (h : r ≤ k) (e : u + v = k * d)
+  (b : w = r * d) (n : Nat) :
+  Wedge.Residue.stock o (u + v) w d k r (n + d) = Wedge.Residue.stock o (u + v) w d k r n + Wedge.defect o (u + v) w n
+'Wedge.Residue.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.positiveFlow {o : Nat → Prop} {u v w d k r : Nat} (a : Wedge.MoveLaw o u v w) (h : r ≤ k)
+  (e : u + v = k * d) (b : w = r * d) (m n : Nat) :
+  Wedge.Residue.stock o (u + v) w d k r n ≤ Wedge.Residue.stock o (u + v) w d k r (n + m * d)
+'Wedge.Residue.positiveFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.phasePeriod {o : Nat → Prop} {p q u v w d k r : Nat} (s : Wedge.Stage o p q) (a : Wedge.MoveLaw o u v w)
+  (h : r ≤ k) (e : u + v = k * d) (b : w = r * d) (size : w ≤ u + v) :
+  Wedge.Period (Wedge.Residue.stock o (u + v) w d k r) q (d.gcd p)
+'Wedge.Residue.phasePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.hitRead {o : Nat → Prop} {q u v w d k r n : Nat} (a : Wedge.MoveLaw o u v w)
+  (h : Wedge.Period o q (u + v)) (z : q ≤ n) :
+  Wedge.Residue.stock o (u + v) w d k r n = Wedge.Residue.lane (Wedge.Ledger.F o) d k n
+'Wedge.Residue.hitRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.allocate {o : Nat → Prop} {p q u v w P : Nat} (s : Wedge.Stage o p q) (a : Wedge.MoveLaw o u v w)
+  (size : w ≤ u + v) (pos : 0 < u + v) (dv : p ∣ P) :
+  Wedge.Residue.Allocation o (u + v) w P (Wedge.Ledger.I o (u + v) w q)
+'Wedge.Residue.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.withPhases {p q u v w d j a b c Q : Nat} {minimal : Prop} (h : Wedge.region a b c)
+  (ex : Wedge.Exact a b c p q Q) (ord : Wedge.Circuit.Ordered a b c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w)
+  (y : ¬p ∣ v + w) (eq : u + v = j * d) (dv : p ∣ d) (jp : 1 < j) (ge : minimal → d = p) :
+  Wedge.Circuit.PhaseConsistent a b c u v w d j minimal
+'Wedge.Circuit.withPhases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.phaseLeast {p q m a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (eq : S = m * p) (l : 1 < m) : Wedge.Circuit.PhaseOption a b c S m p
+'Wedge.Circuit.phaseLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.phaseCut {p q a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) : p = S ∨ Wedge.Circuit.PhaseOption a b c S (S / p) p
+'Wedge.Circuit.phaseCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Circuit.phaseHalf {p q d a b c Q S : Nat} (h : Wedge.region a b c) (ex : Wedge.Exact a b c p q Q)
+  (v : Wedge.Road.Once a b c p S) (eq : S = 2 * d) (t : ∀ (k r : Nat), 2 ∣ k → ¬Wedge.Circuit.PhaseOption a b c S k r)
+  (i : Nat) : ¬Wedge.Period (Wedge.loss a b c) i d ∧ ¬Wedge.Period (Wedge.nim a b c) i d
+'Wedge.Circuit.phaseHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.occupations {o : Nat → Prop} {p q : Nat} (s : Wedge.Stage o p q) (w : Nat) :
+  Wedge.Period (Wedge.Residue.occupied o w) q (p.gcd w)
+'Wedge.Residue.occupations' depends on axioms: [propext, Quot.sound]
+Wedge.Residue.follow {o : Nat → Prop} {q u v w d t : Nat} (a : Wedge.Triangle o q u v w) (small : w < u + v)
+  (e : d ∣ u + v) (b : d ∣ w) (l : o t) (N : Nat) : ∃ x, N ≤ x ∧ x % d = t % d ∧ o x
+'Wedge.Residue.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.allOrbits {o : Nat → Prop} {p q u v w : Nat} (s : Wedge.Stage o p q) (a : Wedge.Triangle o q u v w)
+  (small : w < u + v) (hit : p ∣ u + v) (front : ∀ (i : Nat), i < p.gcd w → o i) (n : Nat) :
+  q ≤ n → Wedge.Residue.occupied o w n
+'Wedge.Residue.allOrbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.someDouble {o : Nat → Prop} {p q u v w : Nat} (a : Wedge.Single.Only o p q u v w) (N : Nat) :
+  ∃ n, N ≤ n ∧ q ≤ n ∧ o n ∧ o (n + 2 * w)
+'Wedge.Residue.someDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.someGap {o : Nat → Prop} {p q u v w : Nat} (a : Wedge.Single.Only o p q u v w)
+  (rich : ∀ (n : Nat), q ≤ n → Wedge.Residue.occupied o w n) (N : Nat) : ∃ n, N ≤ n ∧ q ≤ n ∧ o n ∧ ¬o (n + 2 * w)
+'Wedge.Residue.someGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.bounds {p q u v w a b₀ c Q : Nat} (h : Wedge.region a b₀ c) (ex : Wedge.Exact a b₀ c p q Q)
+  (ord : Wedge.Circuit.Ordered a b₀ c u v w) (hit : p ∣ u + v) : w < u + v ∧ p.gcd w ≤ a
+'Wedge.Residue.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.filled {p q u v w a b₀ c Q : Nat} (h : Wedge.region a b₀ c) (ex : Wedge.Exact a b₀ c p q Q)
+  (ord : Wedge.Circuit.Ordered a b₀ c u v w) (hit : p ∣ u + v) (n : Nat) :
+  q ≤ n → Wedge.Residue.occupied (Wedge.loss a b₀ c) w n
+'Wedge.Residue.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.order {p q u v w a b₀ c Q : Nat} (h : Wedge.region a b₀ c) (ex : Wedge.Exact a b₀ c p q Q)
+  (ord : Wedge.Circuit.Ordered a b₀ c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w) (y : ¬p ∣ v + w) :
+  ¬p ∣ 2 * w ∧ ¬p ∣ 3 * w
+'Wedge.Residue.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.higher {p q u v w a b₀ c Q : Nat} (h : Wedge.region a b₀ c) (ex : Wedge.Exact a b₀ c p q Q)
+  (ord : Wedge.Circuit.Ordered a b₀ c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w) (y : ¬p ∣ v + w) (d : Nat) :
+  0 < d → p ∣ d → ∀ (j : Nat), 0 < j → d ∣ j * w → 4 ≤ j
+'Wedge.Residue.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.noShift {p q u v w d a b₀ c Q : Nat} (h : Wedge.region a b₀ c) (ex : Wedge.Exact a b₀ c p q Q)
+  (ord : Wedge.Circuit.Ordered a b₀ c u v w) (hit : p ∣ u + v) (x : ¬p ∣ u + w) (y : ¬p ∣ v + w) (dp : 0 < d)
+  (bad : d ∣ 2 * w ∨ d ∣ 3 * w) (n : Nat) : ¬Wedge.Period (Wedge.loss a b₀ c) n d ∧ ¬Wedge.Period (Wedge.nim a b₀ c) n d
+'Wedge.Residue.noShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.conflict (f : Wedge.Ripple) : ¬f.wheel.Clear
+'Wedge.Ripple.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.exactH (f : Wedge.Ripple) :
+  ∃ Q, Wedge.Exact f.a f.b f.c f.H f.start Q ∧ Wedge.Road.Once f.a f.b f.c f.H f.H ∧ f.H = Wedge.hitGcd f.a f.b f.c f.H
+'Wedge.Ripple.exactH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.scaled (f : Wedge.Ripple) {g : Nat} (gp : 0 < g) :
+  Wedge.region (g * f.a) (g * f.b) (g * f.c) ∧
+    ∃ Q,
+      Wedge.Exact f.a f.b f.c f.H f.start Q ∧
+        Wedge.Exact (g * f.a) (g * f.b) (g * f.c) (g * f.H) (g * f.start) (g * Q) ∧
+          Wedge.Road.Once (g * f.a) (g * f.b) (g * f.c) (g * f.H) (g * f.H) ∧
+            g * f.H = Wedge.hitGcd (g * f.a) (g * f.b) (g * f.c) (g * f.H)
+'Wedge.Ripple.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.noDivisor (f : Wedge.Ripple) {d : Nat} (pos : 0 < d) (lt : d < f.H) (n : Nat) :
+  ¬Wedge.Period (Wedge.loss f.a f.b f.c) n d ∧ ¬Wedge.Period (Wedge.nim f.a f.b f.c) n d
+'Wedge.Ripple.noDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Ripple.givenFamily (k : Nat) (lo : 2 ≤ k) :
+  have a := 17 * k + 2;
+  have b := 34 * k + 8;
+  have c := 34 * k + 25;
+  have H := 51 * k + 27;
+  Wedge.region a b c ∧
+    (∃ Q, Wedge.Exact a b c H ((3 * k + 6) * H - 4) Q ∧ Wedge.Road.Once a b c H H) ∧
+      ∀ (d : Nat),
+        0 < d → d < H → ∀ (i : Nat), ¬Wedge.Period (Wedge.loss a b c) i d ∧ ¬Wedge.Period (Wedge.nim a b c) i d
+'Wedge.Ripple.givenFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.exclusion {a b c p q Q S : Nat} (h : Wedge.region a b c) (e : Wedge.Exact a b c p q Q)
+  (z : Wedge.Road.Once a b c p S) : ¬p ∣ 2 * (a + b + c - S) ∧ ¬p ∣ 3 * (a + b + c - S)
+'Wedge.Residue.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.reduction {a b c p q Q S : Nat} (h : Wedge.region a b c) (e : Wedge.Exact a b c p q Q)
+  (z : Wedge.Road.Once a b c p S) : p = S ∨ Wedge.Residue.Viable a b c S (S / p) p
+'Wedge.Residue.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.half {a b c p q Q S d : Nat} (h : Wedge.region a b c) (e : Wedge.Exact a b c p q Q)
+  (z : Wedge.Road.Once a b c p S) (eq : S = 2 * d) (cut : ∀ (m t : Nat), 2 ∣ m → ¬Wedge.Residue.Viable a b c S m t)
+  (i : Nat) : ¬Wedge.Period (Wedge.loss a b c) i d ∧ ¬Wedge.Period (Wedge.nim a b c) i d
+'Wedge.Residue.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.allInputs {a b c : Nat} (h : Wedge.region a b c) :
+  ∃ p q Q,
+    Wedge.Exact a b c p q Q ∧
+      (p ∣ a + b ∨ p ∣ a + c ∨ p ∣ b + c) ∧
+        (∀ (S : Nat), Wedge.Road.Once a b c p S → p = S ∨ Wedge.Residue.Viable a b c S (S / p) p) ∧
+          ((∀ (S : Nat), S = a + b ∨ S = a + c ∨ S = b + c → ∀ (m d : Nat), ¬Wedge.Residue.Viable a b c S m d) →
+            p = Wedge.hitGcd a b c p ∧ Wedge.Exact a b c (Wedge.hitGcd a b c p) q Q)
+'Wedge.Residue.allInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Residue.outerEven {a b c p q Q x W : Nat} (a1 : a = 4 * W + x) (a2 : b = 2 * a + x) (a3 : c = b + W)
+  (h : Wedge.region a b c) (e : Wedge.Exact a b c p q Q) (z : Wedge.Road.Once a b c p (a + b)) (i : Nat) :
+  ¬Wedge.Period (Wedge.loss a b c) i (2 * (3 * W + x)) ∧ ¬Wedge.Period (Wedge.nim a b c) i (2 * (3 * W + x))
+'Wedge.Residue.outerEven' depends on axioms: [propext, Classical.choice, Quot.sound]

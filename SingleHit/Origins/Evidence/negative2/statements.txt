@@ -1,0 +1,64 @@
+def Wedge.Control.read : Nat → Nat → Nat :=
+fun z n => z >>> (2 * n) % 4
+def Wedge.Control.sample : Nat → Nat :=
+fun n =>
+  Wedge.Control.read
+    407246481817618437130411516439505445001126986968172992559637369586250895690782947216540167360480281412392643511117045325961687536977681501098557089515437722909428626454207372641727654961482372141486877554064306782483936723144122623344789555266953802789906776572270295449327638577669006784701329087009156986015934627975036148136306537322502764082532813430744184712834685187070695325238747565116533974702248915905486906211382155193215517514580322769979822995708284239872
+    n
+def Wedge.Control.cyc : Nat → Nat :=
+fun n => Wedge.Control.read 886190339665164665457621218078635287837989619942883920 (n % 90)
+def Wedge.Control.zeroAt : Nat → Bool :=
+fun n => decide (Wedge.Control.cyc n = 0)
+def Wedge.Control.valid : Nat → Bool :=
+fun n =>
+  Wedge.Control.sample n ==
+    Wedge.missing (if 53 ≤ n then Wedge.Control.sample (n - 53) else 4)
+      (if 110 ≤ n then Wedge.Control.sample (n - 110) else 4) (if 127 ≤ n then Wedge.Control.sample (n - 127) else 4)
+def Wedge.Control.entries : (Nat → Nat) → Nat → Nat → Nat → Nat :=
+fun g n k r =>
+  List.count true (List.map (fun i => decide (g (n + 10 * i) = 0)) (List.range k)) -
+    List.count true (List.map (fun i => decide (g (n + 10 * i) = 0 ∧ g (n + 10 * i + 70) = 0)) (List.range r))
+def Wedge.Control.panel : (Nat → Nat) → List Nat :=
+fun g => List.map (fun i => Wedge.Control.entries g (540 + i) 18 11) (List.range 10)
+def Wedge.Control.mexAt : Nat → Bool :=
+fun i =>
+  Wedge.Control.cyc i ==
+    Wedge.missing (Wedge.Control.cyc (i + 37)) (Wedge.Control.cyc (i + 70)) (Wedge.Control.cyc (i + 53))
+def Wedge.Control.reverseAt : Nat → Bool :=
+fun i =>
+  Wedge.Control.zeroAt i ==
+    !(Wedge.Control.zeroAt (i + 53) || Wedge.Control.zeroAt (i + 110) || Wedge.Control.zeroAt (i + 127))
+def Wedge.Control.breaks : Nat → Bool :=
+fun d => (List.range 90).any fun i => Wedge.Control.zeroAt i != Wedge.Control.zeroAt (i + d)
+def Wedge.Control.red : Nat → Bool :=
+fun i => Wedge.Control.zeroAt i && !Wedge.Control.zeroAt (i + 163)
+def Wedge.Control.blue : Nat → Bool :=
+fun i => Wedge.Control.zeroAt (i + 53) && !Wedge.Control.zeroAt (i + 110)
+def Wedge.Control.win : (Nat → Nat) → Nat → Nat → Nat :=
+fun g s w =>
+  List.count true (List.map (fun i => decide (g (540 + i) = 0)) (List.range s)) -
+    List.count true (List.map (fun i => decide (g (540 + i) = 0 ∧ g (540 + i + (s - w)) = 0)) (List.range w))
+Wedge.Control.prefixCheck : (List.range 777).all Wedge.Control.valid = true
+'Wedge.Control.prefixCheck' does not depend on any axioms
+Wedge.Control.actual (n : Nat) (l : n < 777) : Wedge.nim 53 110 127 n = Wedge.Control.sample n
+'Wedge.Control.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Control.ordinaryPanel : Wedge.Control.panel (Wedge.nim 53 110 127) = [7, 7, 7, 6, 6, 6, 7, 7, 7, 7]
+'Wedge.Control.ordinaryPanel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wedge.Control.counter :
+  (List.range 90).all Wedge.Control.mexAt = true ∧
+    (List.range 90).all Wedge.Control.reverseAt = true ∧
+      ((List.range 89).all fun j => Wedge.Control.breaks (j + 1)) = true ∧
+        List.filter Wedge.Control.red (List.range 90) = [50, 61] ∧
+          List.filter Wedge.Control.blue (List.range 90) = [4, 10, 16, 21, 27, 33, 38, 44, 55, 72, 83, 89] ∧
+            (List.filter Wedge.Control.zeroAt (List.range 90)).length = 38 ∧
+              Wedge.Control.panel Wedge.Control.cyc = [8, 8, 8, 6, 6, 8, 8, 8, 8, 8] ∧
+                Wedge.Control.win Wedge.Control.cyc 163 127 = 66 ∧
+                  Wedge.Control.win Wedge.Control.cyc 180 110 = 76 ∧
+                    Wedge.Control.win Wedge.Control.cyc 237 53 = 93 ∧
+                      Wedge.Control.win Wedge.Control.sample 163 127 = 52 ∧
+                        Wedge.Control.win Wedge.Control.sample 180 110 = 67 ∧
+                          Wedge.Control.win Wedge.Control.sample 237 53 = 83 ∧
+                            Wedge.Control.cyc 2 = 1 ∧ Wedge.Control.sample 2 = 0
+'Wedge.Control.counter' does not depend on any axioms
+Wedge.Control.invalidSeed : Wedge.Control.cyc 2 ≠ Wedge.nim 53 110 127 2
+'Wedge.Control.invalidSeed' depends on axioms: [propext, Classical.choice, Quot.sound]

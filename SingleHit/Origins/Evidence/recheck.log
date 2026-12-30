@@ -1,0 +1,68 @@
+Local read-only replay of stored non-Lean evidence. Python -B -X utf8.
+python -B -X utf8 audit.py
+[
+ {
+  "base": "clean",
+  "kernel": {
+   "passline": "PASS kernel replay: 227 modules, 7601 entries, 7575 unique",
+   "entries": 7601,
+   "unique": 7575,
+   "copies": 26,
+   "theorems": 6790
+  },
+  "theorems": 85,
+  "objects_different": [],
+  "same_kernel_log": true,
+  "calls": [
+   232,
+   232
+  ],
+  "verified": true
+ },
+ {
+  "base": "negative",
+  "kernel": "PASS kernel replay: 6 modules, 224 entries, 224 unique",
+  "theorems": 5,
+  "objects_different": [],
+  "same_kernel_log": true,
+  "calls": [
+   10,
+   10
+  ],
+  "verified": true
+ }
+]
+exit 0
+python -B -X utf8 check_games.py
+PASS 99 4c8a0faef8491194130c1c526e1f565e3a323b1e4be3c6fb1a7561f8ffce4e91
+(53, 110, 127) 180 2696 2749 H 1
+(75, 153, 169) 244 3500 3650 H 2
+(64, 136, 163) 227 3474 3538 H 1
+(89, 180, 191) 280 10636 10725 H 1
+(30, 62, 69) 92 769 799 A 1
+(60, 127, 153) 280 1660 1720 B 1
+(72, 156, 190) 228 3498 3570 A 2
+{'right': {'tips': [7, 175], 'paths': [{'seed': 7, 'phase': 7, 'path': [547, 727, 907, 1087, 1267, 1447, 1627, 1807, 1987, 2167, 2347, 2527, 2707], 'steps': [180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180]}, {'seed': 13, 'phase': 175, 'path': [553, 733, 913, 1093, 1273, 1453, 1690, 1927, 2164, 2401, 2638, 2875], 'steps': [180, 180, 180, 180, 180, 237, 237, 237, 237, 237, 237]}, {'seed': 16, 'phase': 7, 'path': [556, 736, 916, 1096, 1276, 1456, 1693, 1930, 2110, 2290, 2470, 2707], 'steps': [180, 180, 180, 180, 180, 237, 237, 180, 180, 180, 237]}]}, 'left': {'tips': [9, 126], 'paths': [{'seed': 9, 'phase': 9, 'path': [549, 729, 909, 1089, 1269, 1449, 1629, 1809, 1989, 2169, 2349, 2529, 2709], 'steps': [180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180]}, {'seed': 14, 'phase': 126, 'path': [554, 734, 914, 1094, 1274, 1454, 1634, 1814, 1994, 2174, 2337, 2500, 2663, 2826], 'steps': [180, 180, 180, 180, 180, 180, 180, 180, 180, 163, 163, 163, 163]}]}}
+exit 0
+python -B -X utf8 check_negative.py
+PASS b49eb7cfd18754ef9c321d51c3cd85dca2ef38b67488d3d0ed3648523f7fa7ad [50, 33, 16, 89, 72, 55, 38, 21, 4, 61, 44, 27, 10, 83]
+exit 0
+python -B -X utf8 benchmark_phase.py
+old {'A': [[271, 152], [222, 106], [221, 105], [221, 105], [221, 105]], 'H': [[515, 376], [512, 374], [511, 374], [511, 374], [499, 370]], 'B': [[194, 165], [185, 162], [184, 161], [184, 161], [184, 161]]}
+new {'A': [[8108, 4551], [7692, 4213], [7690, 4211], [7690, 4211], [7690, 4211]], 'H': [[17848, 11030], [17799, 11013], [17786, 11005], [17786, 11005], [17741, 10986]], 'B': [[5959, 3727], [5870, 3724], [5869, 3723], [5869, 3723], [5869, 3723]]}
+stress {'A': [[9431, 5276], [9007, 4934], [9005, 4932], [9005, 4932], [9005, 4932]], 'H': [[19737, 12100], [19688, 12083], [19674, 12075], [19674, 12075], [19628, 12056]], 'B': [[6743, 4187], [6652, 4184], [6651, 4183], [6651, 4183], [6651, 4183]]}
+PASS 8dcd27a80544ea31a7e020f57e4e39e09528553511b5acea3fd8267f4062e86d
+exit 0
+python -B -X utf8 compare.py
+old 980 117e3dcea79e44dc969ed32162e86d6b4f66ee7f18da7ad8cd5e0761e53243d5
+new 30935 45a61d84fe6017c0ec696f448483d1eb2837c28774ea040eb3019a9832206d27
+stress 3996 9d7debd34b0ebc389bb1194507a4a8d2bfaad8ff63fd0992f411e3a0be7ab0de
+PASS 35911
+exit 0
+python -B -X utf8 discover.py
+linear 20 79 [{'terms': {'a': 1, 'deltaQ': -1}, 'equals': 0}, {'terms': {'k': 1, 'hk': -2, 'blue': 1}, 'equals': 0}, {'terms': {'one': 2, 'red': 1, 'blue': 1, 'turns': -1}, 'equals': 0}]
+bridge [{'blocked': {}, 'missing': ['gcdPeriod G p D', 'route G D'], 'steps': [{'out': 'filled G p', 'needs': ['same G p S', 'first G D', 'route G D', 'gcdPeriod G p D'], 'source': '用户条件，待证明'}, {'out': 'gap G p', 'needs': ['red G p', 'filled G p', 'single G S'], 'source': '用户条件，待证明'}, {'out': 'reject G p', 'needs': ['gap G p', 'two G p', 'period G p'], 'source': '用户条件，待证明'}]}]
+joint {'mode': 'joint', 'context': '固定同一分支与假定周期。z,r,t,K,X,Y,Z 构成一份读数。other 仅指另一个假想赋值，测试两份存在量词能否拼合。', 'digest': '0e97ee32587b10c7fcb5eade43d20f675fcb831c32c2f8f775575ec3ea916777', 'goals': ['joint ?row', 'budget ?row'], 'groups': [{'slots': ['row'], 'type': 'Tally', 'candidates': ['old', 'other'], 'uses': ['budget ?row', 'census ?row', 'joint ?row', 'margin ?row']}], 'independent': [{'goal': 'joint ?row', 'bindings': [{'row': 'old'}]}, {'goal': 'budget ?row', 'bindings': [{'row': 'other'}]}], 'joint_bi
+bridge [{'blocked': {}, 'missing': [], 'steps': [{'out': 'filled G p', 'needs': ['same G p S', 'first G D', 'route G D', 'gcdPeriod G p D'], 'source': '用户条件，待证明'}, {'out': 'gap G p', 'needs': ['red G p', 'filled G p', 'single G S'], 'source': '用户条件，待证明'}, {'out': 'reject G p', 'needs': ['gap G p', 'two G p', 'period G p'], 'source': '用户条件，待证明'}]}]
+joint {'rev': 76, 'mode': 'joint', 'context': '固定同一分支与假定周期。z,r,t,K,X,Y,Z 构成一份读数。other 仅指另一个假想赋值，测试两份存在量词能否拼合。', 'digest': '79ace130fa7caa8e4f16f323f63ad2ec85014c08af52c6c82269e07f382286c2', 'goals': ['joint ?row', 'budget ?row'], 'groups': [{'slots': ['row'], 'type': 'Tally', 'candidates': ['old', 'other'], 'uses': ['budget ?row', 'census ?row', 'joint ?row', 'margin ?row']}], 'independent': [{'goal': 'joint ?row', 'bindings': [{'row': 'old'}]}, {'goal': 'budget ?row', 'bindings': [{'row': 'old'}, {'r
+exit 0

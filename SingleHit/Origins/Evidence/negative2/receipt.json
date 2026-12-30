@@ -1,0 +1,170 @@
+{
+ "start": "2026-12-30T02:53:25.612951+00:00",
+ "script": "246ec8575818dc38d308e47feafd1ce47f9b4cbcb1f6291bacd4396ea77ef6cd",
+ "base_script": "6846f2100a0cdd34f1eb38e88b34baf4487cbe9a76a468142264ab7b09849d6e",
+ "calls": [
+  [
+   "lean.exe",
+   "--version",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "-o",
+   "Data.olean",
+   "Data.lean",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "-o",
+   "Rows.olean",
+   "Rows.lean",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "-o",
+   "Game.olean",
+   "Game.lean",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "-o",
+   "Windows.olean",
+   "Windows.lean",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "-o",
+   "Flux.olean",
+   "Flux.lean",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "-o",
+   "Counter90.olean",
+   "Counter90.lean",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "--run",
+   "Replay.lean",
+   "Counter90",
+   "Data",
+   "Rows",
+   "Game",
+   "Windows",
+   "Flux",
+   "Counter90",
+   0
+  ],
+  [
+   "leanchecker.exe",
+   "--fresh",
+   "--verbose",
+   "Counter90",
+   0
+  ],
+  [
+   "lean.exe",
+   "-j1",
+   "-s131072",
+   "-M3500",
+   "-DwarningAsError=true",
+   "-DElab.async=false",
+   "Types.lean",
+   0
+  ]
+ ],
+ "modules": {
+  "Data": {
+   "src": "f9c9be6fa90fe65c4cd48c7ea20ba62c8ae92a12fd4ca082fbde827e69c493d6",
+   "obj": "425ebd085198e1855aa639ddf6058fd417546aeec693a445b8b2684c0ad822f5",
+   "stdout": ""
+  },
+  "Rows": {
+   "src": "b35150e42d9bed0dfbc5c4988ba045c5615636206946bd713b80ca57da7d83ad",
+   "obj": "6723a6d936d85712fde2d58725a4d90eb2886b911fb3d50ba19c39417fa2e0f5",
+   "stdout": ""
+  },
+  "Game": {
+   "src": "66f69326c2065cebafd9f4fefc0026bd9bfe55fc7b1510207590afad4792539d",
+   "obj": "9c3d5559980790cf00829d5504db330408aed6b0f580e78c16385d6f280b28bb",
+   "stdout": ""
+  },
+  "Windows": {
+   "src": "f9bdca56b978f9ff054299c4cbc224de45b900732b5cd0bba4f4294b3164e320",
+   "obj": "669a8531214a1739bcda260996256ff15b2e4b894ee92bed3f987d525092ba73",
+   "stdout": ""
+  },
+  "Flux": {
+   "src": "2ca924bf0f1ca3d335fa64eb9648e79735f72af813c9017f27997c6775256f08",
+   "obj": "d02eadafaa63d8375582c5874b150fba785ab39536667c18bf6e8e1f619b64c2",
+   "stdout": ""
+  },
+  "Counter90": {
+   "src": "8daf9f08ed69dbc37a76327df9dcab7698d4e21dfef9e6a3799918b7ea380557",
+   "obj": "338760f2a7a7521c374ddf173700f4ce7c2c6d19a03902713a07494869f2624d",
+   "stdout": "'Wedge.Control.actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wedge.Control.ordinaryPanel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wedge.Control.counter' does not depend on any axioms\n'Wedge.Control.invalidSeed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "Replay": {
+   "src": "80882194ec785566136f9e314ce0c60b8e425ba032d771988a13f791b773a4d2"
+  }
+ },
+ "tool": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532",
+ "checker": "51f6b4098bb0d5b4a4de5c5f8501fac0c53d7236137b3f32d56b7e2717d05853",
+ "lock": "DISTRIBUTION PASS files=15561 manifest=e5ea5f579629cca893acc6dc4b163664182a2a70d976d041ee9e0ca8622315f4",
+ "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "kernel.log": "fb4d706423229cadb9211c9ad3e34b14ddc3f03cd8c79500f4176ba8da6eab81",
+ "kernel": "PASS kernel replay: 6 modules, 224 entries, 224 unique",
+ "checker.log": "94b0b31bf53503f79607b4a22316742689ac98fb271ed77f3837e6083e3e19f3",
+ "named": [
+  "Wedge.Control.prefixCheck",
+  "Wedge.Control.actual",
+  "Wedge.Control.ordinaryPanel",
+  "Wedge.Control.counter",
+  "Wedge.Control.invalidSeed"
+ ],
+ "statements": "cf3df785f0541b2a0e4ffcc9703a836a8381c666f692e55260a90eab05554617",
+ "end": "2026-12-30T02:55:10.036249+00:00"
+}

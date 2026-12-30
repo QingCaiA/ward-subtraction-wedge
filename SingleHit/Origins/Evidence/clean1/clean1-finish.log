@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) DISTRIBUTION PASS files=15561 manifest=e5ea5f579629cca893acc6dc4b163664182a2a70d976d041ee9e0ca8622315f4
+BUILT RippleData
+BUILT RippleLeft
+BUILT RippleMid
+BUILT RippleRim
+BUILT RippleRight
+BUILT RippleStable
+BUILT RippleMark
+BUILT PhaseSum
+BUILT PhaseBound
+BUILT PhaseTogether
+BUILT OrbitLoss
+BUILT OrbitOrder
+BUILT CollisionFamily
+BUILT OriginMain
+{'passline': 'PASS kernel replay: 227 modules, 7601 entries, 7575 unique', 'entries': 7601, 'unique': 7575, 'copies': 26, 'theorems': 6790}
+PASS official leanchecker
+PASS 85 theorems e7f1524a5f43ca21d17bc43a08c4fa603a9a687823af7163a9122e847dc898ef
