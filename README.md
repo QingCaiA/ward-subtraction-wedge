@@ -1,3 +1,19 @@
+# Periods, pair sums and first repeats in three-move games
+
+In normal play on one heap with moves a < b < c, let p be the common least eventual period of outcomes and Grundy values. Write x = b − 2a, W = c − b and b − a = kW + r with 0 ≤ r < W. The results below have different parameter ranges.
+
+**三步长减法博弈的周期、两两和与重复起点**　单堆正常玩法中，p 表示胜负与 Grundy 序列共同的最小最终周期。各项研究分别限定参数范围，只有一个两两和被 p 整除的一般情形仍未解决。
+
+| Study · 专题 | Scope · 适用范围 |
+| --- | --- |
+| [Exact preperiods · 精确前周期](#base-results) | For 0 < 2x < W, k ≥ 2 and r ≤ x, p = a + c. Both preperiods and the maximizers at each cutoff are known in this region.<br>当 0 < 2x < W、k ≥ 2 且 r ≤ x 时，p = a + c。给出两条序列的前周期和各截断下的极值三元组。 |
+| [Pair sums · 两两和整除](PairSums/README.md) | For 0 < 2x < W, k ≥ 2 and x < r < W, if p divides at least two pair sums, it equals the gcd of the sums it divides. The general single-sum case remains open.<br>当 0 < 2x < W、k ≥ 2 且 x < r < W 时，若 p 整除至少两个两两和，p 等于所有被它整除的两两和的最大公约数。 |
+| [Cycle counts · 闭路计数](PeriodCircuits/README.md) | Counts cycles in the single-sum case in the stated region and gives two period results under separate hypotheses.<br>在指定区域内对单个和被整除的情形计数，另给出两项前提不同的周期结果。 |
+| [One divisible sum · 单个可整除的和](SingleHit/README.md) | A specific infinite family has p = a + c and an exact outcome onset. A general Grundy onset formula is not claimed.<br>一个特定无限族满足 p = a + c，并给出胜负序列的最早起点。未给出 Grundy 起点的通式。 |
+
+<details>
+<summary>Study notes and verification · 研究说明与核验范围</summary>
+
 ## [An exact single-hit family of three-move subtraction games](SingleHit/README.md)
 
 最小最终周期只整除一个两步和的三步减法博弈无限族及其最早胜负起点
@@ -32,9 +48,11 @@ This software supplement contains Lean 4.36.0 sources, Chinese mathematical note
 
 [数学报告](PairSums/研究结论.md) · [Verification](PairSums/复现.md) · [Previous snapshot](https://github.com/QingCaiA/ward-subtraction-wedge/tree/ddfeb2f924d2a82ee2e37508e536e0cb7c717ee0)
 
----
+</details>
 
-# Sharp preperiod records in three-move subtraction games
+## Base results
+
+**Sharp preperiod records in three-move subtraction games**
 
 **Literature update · 24 December 2026.** [Low, Theorem 1.1](https://arxiv.org/abs/2612.36820v1), subsequently proved eventual outcome and Grundy period equality for all ordinary three-move games. The present result gives the common value a + c on the stated region, computes both preperiods and identifies the extremizing triples. The separate family in [Jo's note](https://doi.org/10.5281/zenodo.25294953) satisfies b > 3a.
 
