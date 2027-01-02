@@ -1,5 +1,14 @@
 # Periods, pair sums and first repeats in three-move games
 
+**[Lean supplement · Three-move subtraction games: Lean formulas for the earliest repetitions](Onsets/README.md)**
+
+胜负字与 SG 字的两个最早起点，另含无界宽度族、宽九族及联合前缀限制。
+
+In the stated region of three-move games the earliest repetition indices for outcomes and Grundy values are given by two maxima. Further results concern an unbounded family and a particular family with c-b equal to nine. The general single-hit identity remains outside this proof.
+
+Lean supplement. AI systems assisted the research and verification. No claim of human peer review or priority is made.
+
+
 In normal play on one heap with moves a < b < c, let p be the common least eventual period of outcomes and Grundy values. Write x = b − 2a, W = c − b and b − a = kW + r with 0 ≤ r < W. The results below have different parameter ranges.
 
 **三步长减法博弈的周期、两两和与重复起点**　单堆正常玩法中，p 表示胜负与 Grundy 序列共同的最小最终周期。各项研究分别限定参数范围，只有一个两两和被 p 整除的一般情形仍未解决。
